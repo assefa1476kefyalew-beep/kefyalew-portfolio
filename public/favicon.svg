@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="50%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#e0f2fe" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- App Icon Base -->
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bgGrad)" filter="url(#shadow)"/>
+  <rect x="3" y="3" width="58" height="58" rx="14" fill="#0f172a" fill-opacity="0.25"/>
+  
+  <!-- Briefcase / Portfolio Shape -->
+  <!-- Handle -->
+  <path d="M24 20C24 16.6863 26.6863 14 30 14H34C37.3137 14 40 16.6863 40 20V22H24V20Z" stroke="url(#iconGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bag Body -->
+  <rect x="12" y="22" width="40" height="28" rx="6" fill="#1e293b" stroke="url(#iconGrad)" stroke-width="3"/>
+  <!-- Bag Center Strap & Clasp -->
+  <path d="M12 33C20 37 44 37 52 33" stroke="url(#iconGrad)" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="28" y="30" width="8" height="7" rx="2" fill="#38bdf8" stroke="#ffffff" stroke-width="1.5"/>
+  <!-- Code Accent Glyph inside briefcase -->
+  <path d="M21 42L17 44L21 46" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 42L47 44L43 46" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="44" r="1.5" fill="#38bdf8"/>
+</svg>
