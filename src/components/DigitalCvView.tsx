@@ -115,16 +115,17 @@ export const DigitalCvView: React.FC<DigitalCvViewProps> = ({
             <span>Save Contact</span>
           </button>
 
-          {/* Download Official PDF */}
+          {/* Download Official PDF (Craft-CV Orb) */}
           <button
             onClick={() => {
               soundEffects.playSuccess();
-              downloadPdfResume('executive');
+              downloadPdfResume('orb');
             }}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold font-mono bg-blue-600 hover:bg-blue-500 text-white shadow-md transition-all cursor-pointer hover:scale-[1.02]"
+            title="Download PDF in Craft-CV Orb Template"
           >
             <Download className="w-4 h-4" />
-            <span>PDF CV</span>
+            <span>Craft-CV Orb PDF</span>
           </button>
         </div>
       </div>
@@ -254,7 +255,7 @@ export const DigitalCvView: React.FC<DigitalCvViewProps> = ({
             <button
               onClick={() => {
                 soundEffects.playSuccess();
-                downloadPdfResume('executive');
+                downloadPdfResume('orb');
               }}
               className="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 hover:border-blue-500 flex flex-col items-center justify-center text-center transition-all group cursor-pointer"
             >

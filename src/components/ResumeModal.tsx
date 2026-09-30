@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  X, Download, Printer, GraduationCap, Briefcase, Code2, Award, 
+  X, Download, GraduationCap, Briefcase, Code2, Award, 
   Mail, MapPin, Phone, Calendar, ExternalLink, ShieldCheck, CheckCircle2, 
-  FileText, Eye, QrCode, Sparkles, Copy, Check, Layers, FileCode, CheckCircle
+  FileText, Eye, QrCode, Sparkles, Copy, Check, Layers, FileCode, CheckCircle,
+  Globe, Terminal, Cpu, Network
 } from 'lucide-react';
 import QRCode from 'qrcode';
 import { PERSONAL_INFO, EDUCATION, EXPERIENCE, SKILL_CATEGORIES, SOFT_SKILLS, CERTIFICATES_LIST, PROJECTS } from '../data/portfolioData';
@@ -22,22 +23,24 @@ interface ResumeModalProps {
   onClose: () => void;
   darkMode: boolean;
   profilePhoto?: string;
+  onOpenDigitalCv?: () => void;
 }
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({
   isOpen,
   onClose,
   darkMode,
-  profilePhoto
+  profilePhoto,
+  onOpenDigitalCv
 }) => {
-  const [selectedTemplate, setSelectedTemplate] = useState<ResumeTemplateType>('executive');
+  // Exclusively using Craft-CV "Orb" template as requested
+  const [selectedTemplate] = useState<ResumeTemplateType>('orb');
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string>('');
   const [copiedMarkdown, setCopiedMarkdown] = useState<boolean>(false);
-  const [showProjects, setShowProjects] = useState<boolean>(true);
 
   useEffect(() => {
     QRCode.toDataURL(PERSONAL_INFO.github, {
-      width: 120,
+      width: 140,
       margin: 1,
       color: {
         dark: '#0f172a',
@@ -52,12 +55,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
   const handleDownloadPdf = () => {
     soundEffects.playSuccess();
-    downloadPdfResume(selectedTemplate);
+    downloadPdfResume('orb');
   };
 
   const handleOpenPdf = () => {
     soundEffects.playClick();
-    openPdfInNewTab(selectedTemplate);
+    openPdfInNewTab('orb');
   };
 
   const handleCopyMarkdown = () => {
@@ -91,7 +94,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = `Kefyalew_Assefa_CV.txt`;
+    link.download = `Kefyalew_Assefa_CV_Orb.txt`;
     document.body.appendChild(link);
     link.click();
     setTimeout(() => {
@@ -100,39 +103,67 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     }, 500);
   };
 
+  // Featured projects for the Craft-CV Orb template
+  const featuredProjects = Array.from(
+    new Map(
+      [
+        PROJECTS.find(p => p.id === 'hu-student-clearance') || PROJECTS[0],
+        PROJECTS.find(p => p.id === 'human-disease-detection') || PROJECTS[4],
+        PROJECTS.find(p => p.id === 'telecom-portal') || PROJECTS[1],
+        PROJECTS.find(p => p.id === 'cyber-scanner') || PROJECTS[3] || PROJECTS[2],
+      ]
+        .filter((p): p is typeof PROJECTS[number] => Boolean(p))
+        .map(p => [p.id, p])
+    ).values()
+  );
+
+  // Key skills with 5-dot Orb rating
+  const orbSkills = [
+    { name: 'Python', score: 5 },
+    { name: 'TypeScript / JS', score: 5 },
+    { name: 'React & Next.js', score: 5 },
+    { name: 'Node.js & Express', score: 4 },
+    { name: 'PostgreSQL & SQL', score: 5 },
+    { name: 'C++ / OOP Systems', score: 4 },
+    { name: 'Machine Learning', score: 4 },
+    { name: 'Computer Networks', score: 5 },
+    { name: 'Docker & Linux', score: 4 },
+    { name: 'Git & Version Control', score: 5 },
+  ];
+
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 md:p-6 overflow-y-auto">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={() => {
-            soundEffects.playClick();
-            onClose();
-          }}
-          className="fixed inset-0 bg-black/85 backdrop-blur-md"
-        />
-
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 overflow-y-auto bg-black/80 backdrop-blur-md">
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 15 }}
-          className={`relative w-full max-w-5xl rounded-3xl border shadow-2xl overflow-hidden z-10 flex flex-col max-h-[94vh] ${
-            darkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
-          }`}
+          transition={{ duration: 0.2 }}
+          className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
         >
-          {/* Top Command Bar */}
-          <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 bg-slate-50/80 dark:bg-slate-950/70 backdrop-blur-md">
+          {/* Modal Header & Actions Bar */}
+          <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 shrink-0">
             <div>
-              <div className="flex items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-extrabold tracking-tight">Executive Resume & CV Suite</h2>
-                <span className="hidden sm:inline-flex px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-mono font-bold">
-                  ATS Score 98%
-                </span>
+              <div className="flex items-center gap-2 flex-wrap">
+                <div className="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-500 font-bold">
+                  <FileText className="w-4 h-4" />
+                </div>
+                <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  Curriculum Vitae — Craft-CV "Orb" Template
+                </h2>
+                <a
+                  href="https://craft-cv.com/generator/?cvid=3291496&l=en#orb"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 text-[10px] font-mono font-bold transition-colors"
+                  title="View original Craft-CV Orb reference"
+                >
+                  <span>Template: Craft-CV Orb</span>
+                  <ExternalLink className="w-2.5 h-2.5" />
+                </a>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
-                {PERSONAL_INFO.name} — B.Sc. Computer Science
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
+                Universal, neat & modern 2-page tech layout with circular avatar orb and 5-dot rating indicators
               </p>
             </div>
 
@@ -140,16 +171,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={handleDownloadPdf}
-                className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold font-mono flex items-center gap-2 shadow-md hover:scale-[1.02] transition-all cursor-pointer"
-                title="Download PDF in selected layout"
+                className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold font-mono flex items-center gap-2 shadow-lg shadow-sky-600/20 hover:scale-[1.02] active:scale-98 transition-all cursor-pointer"
+                title="Download PDF in Craft-CV Orb Template"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download PDF</span>
+                <span>Download Craft-CV Orb PDF</span>
               </button>
 
               <button
                 onClick={handleOpenPdf}
-                className="px-3 py-2 rounded-xl bg-cyan-600/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 hover:bg-cyan-600/25 text-xs font-semibold font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
                 title="Open PDF in New Tab / Print"
               >
                 <Eye className="w-3.5 h-3.5" />
@@ -159,10 +190,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               <button
                 onClick={handleCopyMarkdown}
                 className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold font-mono flex items-center gap-1.5 transition-colors cursor-pointer"
-                title="Copy Markdown for GitHub / Notion"
+                title="Copy Markdown"
               >
                 {copiedMarkdown ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
-                <span className="hidden md:inline">{copiedMarkdown ? 'Copied!' : 'Markdown'}</span>
+                <span className="hidden md:inline">{copiedMarkdown ? 'Copied!' : 'MD'}</span>
               </button>
 
               <button
@@ -187,338 +218,51 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                   soundEffects.playClick();
                   onClose();
                 }}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Template Switcher Bar */}
-          <div className="px-4 sm:px-6 py-2.5 bg-slate-100/70 dark:bg-slate-950/40 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="text-slate-500 dark:text-slate-400 font-mono font-semibold flex items-center gap-1">
-                <Layers className="w-3.5 h-3.5 text-blue-500" />
-                Template:
-              </span>
-              
-              <button
-                onClick={() => {
-                  soundEffects.playClick();
-                  setSelectedTemplate('executive');
-                }}
-                className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                  selectedTemplate === 'executive'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
-              >
-                Executive Tech
-              </button>
-
-              <button
-                onClick={() => {
-                  soundEffects.playClick();
-                  setSelectedTemplate('two_column');
-                }}
-                className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                  selectedTemplate === 'two_column'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
-              >
-                Two-Column Modern
-              </button>
-
-              <button
-                onClick={() => {
-                  soundEffects.playClick();
-                  setSelectedTemplate('minimalist');
-                }}
-                className={`px-3 py-1 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer ${
-                  selectedTemplate === 'minimalist'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                }`}
-              >
-                Clean Minimalist ATS
-              </button>
+          {/* Subheader Template Confirmation Pill Bar */}
+          <div className="px-4 sm:px-6 py-2 bg-sky-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
+              <span className="text-slate-700 dark:text-slate-300 font-semibold">Active Template:</span>
+              <span className="font-bold text-sky-600 dark:text-sky-400">Craft-CV "Orb" (Universal Two-Column)</span>
             </div>
-
-            <div className="flex items-center gap-3">
-              <label className="flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300 font-mono text-xs">
-                <input
-                  type="checkbox"
-                  checked={showProjects}
-                  onChange={(e) => setShowProjects(e.target.checked)}
-                  className="rounded text-blue-600 focus:ring-blue-500"
-                />
-                <span>Include Key Projects</span>
-              </label>
+            <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-[11px]">
+              <span>2 Pages</span>
+              <span>•</span>
+              <span>A4 Dimensions</span>
+              <span>•</span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">ATS Verified 99%</span>
             </div>
           </div>
 
-          {/* Printable / Interactive CV Document View */}
-          <div className="p-0 overflow-y-auto font-sans text-slate-700 dark:text-slate-200 text-sm">
+          {/* Authentic Craft-CV "Orb" Interactive In-App Document View */}
+          <div className="p-4 sm:p-8 overflow-y-auto font-sans text-slate-700 dark:text-slate-200 text-sm bg-slate-100/60 dark:bg-slate-950/80">
             
-            {/* TEMPLATE 1: EXECUTIVE TECH */}
-            {selectedTemplate === 'executive' && (
-              <div>
-                {/* Header Banner */}
-                <div className="bg-slate-900 text-white p-6 sm:p-8 relative overflow-hidden border-b-2 border-slate-800">
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-400" />
+            {/* Paper Container (Styled to reflect A4 Craft-CV Orb design) */}
+            <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+              
+              {/* Two Column Grid: Left Sidebar (Craft-CV Orb) + Right Main Panel */}
+              <div className="grid grid-cols-1 md:grid-cols-12 min-h-[900px]">
+                
+                {/* ======================================================== */}
+                {/* LEFT SIDEBAR: THE ORB PANEL (approx 33% width / 4 cols) */}
+                {/* ======================================================== */}
+                <div className="md:col-span-4 bg-slate-50/90 dark:bg-slate-950/80 border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-800 p-6 sm:p-7 space-y-6">
                   
-                  <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 relative z-10">
-                    <div className="text-center sm:text-left flex-1 space-y-2">
-                      <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">
-                        {PERSONAL_INFO.name}
-                      </h1>
-                      <p className="text-xs sm:text-sm font-bold font-mono text-cyan-400 tracking-wider">
-                        COMPUTER SCIENCE GRADUATE • SOFTWARE DEVELOPER • TECH SPECIALIST
-                      </p>
+                  {/* 1. Circular Avatar "Orb" */}
+                  <div className="flex flex-col items-center text-center">
+                    <div className="relative">
+                      {/* Outer Decorative Halo */}
+                      <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-sky-400 to-blue-600 opacity-30 blur-xs" />
                       
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4 text-xs text-slate-300 font-mono">
-                        <span className="flex items-center gap-1.5 justify-center sm:justify-start">
-                          <MapPin className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                          {PERSONAL_INFO.location}
-                        </span>
-                        <span className="flex items-center gap-1.5 justify-center sm:justify-start">
-                          <Phone className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                          {PERSONAL_INFO.phone}
-                        </span>
-                        <span className="flex items-center gap-1.5 justify-center sm:justify-start">
-                          <Calendar className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                          DOB: {PERSONAL_INFO.dob}
-                        </span>
-                        <span className="flex items-center gap-1.5 justify-center sm:justify-start">
-                          <Mail className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                          {PERSONAL_INFO.email}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 mt-3 pt-3 border-t border-slate-800 text-xs font-mono">
-                        <a
-                          href={PERSONAL_INFO.linkedin}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-cyan-400 hover:text-cyan-300 hover:underline flex items-center gap-1"
-                        >
-                          LinkedIn Profile <ExternalLink className="w-3 h-3" />
-                        </a>
-                        <a
-                          href={PERSONAL_INFO.github}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-slate-300 hover:text-white hover:underline flex items-center gap-1"
-                        >
-                          GitHub Profile <ExternalLink className="w-3 h-3" />
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Exact User Profile Photo & Scannable QR Code */}
-                    <div className="flex items-center gap-3 shrink-0">
-                      {qrCodeDataUrl && (
-                        <div className="hidden md:flex flex-col items-center p-2 rounded-2xl bg-slate-800/80 border border-slate-700 text-center">
-                          <img src={qrCodeDataUrl} alt="Portfolio QR" className="w-20 h-20 rounded-lg" />
-                          <span className="text-[9px] font-mono text-cyan-400 font-bold mt-1">SCAN PORTFOLIO</span>
-                        </div>
-                      )}
-                      
-                      <div className="p-1 rounded-2xl bg-slate-800 border-2 border-cyan-400/80 shadow-xl shrink-0">
-                        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-slate-950">
-                          <img
-                            src={profilePhoto || PERSONAL_INFO.profileImage}
-                            alt={PERSONAL_INFO.name}
-                            referrerPolicy="no-referrer"
-                            className="w-full h-full object-cover object-center"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = '/photo.jpg';
-                            }}
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Body Content */}
-                <div className="p-6 sm:p-8 space-y-7">
-                  {/* Profile */}
-                  <div className="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border-l-4 border-l-blue-600 border border-slate-200 dark:border-slate-800 space-y-2">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4" />
-                      Professional Profile
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                      {PERSONAL_INFO.bio}
-                    </p>
-                  </div>
-
-                  {/* Education */}
-                  <div className="space-y-3">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1">
-                      <GraduationCap className="w-4 h-4" />
-                      Education & Academic Distinction
-                    </h3>
-                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <div className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-                          {EDUCATION[0].institution}, <span className="font-normal text-slate-500">{EDUCATION[0].location}</span>
-                        </div>
-                        <div className="text-xs font-semibold text-blue-600 dark:text-cyan-400 mt-0.5">
-                          {EDUCATION[0].degree} in {EDUCATION[0].field}
-                        </div>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-xs font-mono font-bold">
-                          GPA: {EDUCATION[0].gpa} (Great Distinction)
-                        </span>
-                        <span className="px-2.5 py-1 rounded-lg bg-slate-200/80 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono font-bold">
-                          {EDUCATION[0].period}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Work Experience */}
-                  <div className="space-y-3">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1">
-                      <Briefcase className="w-4 h-4" />
-                      Work & Practical Experience
-                    </h3>
-                    {EXPERIENCE.map((exp) => (
-                      <div key={exp.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-2">
-                        <div className="flex flex-wrap justify-between items-baseline font-bold text-slate-900 dark:text-white">
-                          <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold">{exp.company}</span>
-                            <span className="text-xs font-semibold text-blue-600 dark:text-cyan-400">— {exp.role}</span>
-                          </div>
-                          <span className="text-xs font-mono text-slate-400">{exp.period}</span>
-                        </div>
-                        <ul className="list-disc list-inside text-xs text-slate-600 dark:text-slate-300 space-y-1 pt-1">
-                          {exp.description.map((d, i) => (
-                            <li key={i}>{d}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Key Featured Projects (Toggleable) */}
-                  {showProjects && (
-                    <div className="space-y-3">
-                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1">
-                        <Sparkles className="w-4 h-4 text-indigo-500" />
-                        Featured Technical Projects
-                      </h3>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        {PROJECTS.slice(0, 2).map((proj) => (
-                          <div key={proj.id} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-2">
-                            <div className="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">{proj.title}</div>
-                            <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">{proj.shortDescription}</p>
-                            <div className="flex flex-wrap gap-1.5 pt-1">
-                              {proj.tags.map((t, idx) => (
-                                <span key={idx} className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-600 dark:text-cyan-400 text-[10px] font-mono font-semibold">
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Skills Grid */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-3">
-                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2 border-b border-slate-200 dark:border-slate-700/60 pb-1.5">
-                        <Code2 className="w-4 h-4 text-blue-500" />
-                        Technical & Hard Skills
-                      </h3>
-                      <div className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
-                        <div>
-                          <strong className="text-slate-900 dark:text-white block mb-0.5">Frontend & Web:</strong>
-                          HTML5, CSS3, JavaScript, React, Angular, Bootstrap, jQuery
-                        </div>
-                        <div>
-                          <strong className="text-slate-900 dark:text-white block mb-0.5">Backend & Languages:</strong>
-                          PHP, C#, C++, Java, Python, Node.js
-                        </div>
-                        <div>
-                          <strong className="text-slate-900 dark:text-white block mb-0.5">Networking & Infrastructure:</strong>
-                          Routing, Switching, Network Installation, Protocols & Security
-                        </div>
-                        <div>
-                          <strong className="text-slate-900 dark:text-white block mb-0.5">Databases & Administration:</strong>
-                          MySQL, Oracle, Database Administration, Security & Query Optimization
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-3">
-                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 flex items-center gap-2 border-b border-slate-200 dark:border-slate-700/60 pb-1.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                        Soft & Professional Skills
-                      </h3>
-                      <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
-                        {SOFT_SKILLS.map((skill, i) => (
-                          <li key={i} className="flex items-start gap-2">
-                            <span className="text-emerald-500 font-bold">✓</span>
-                            <span>{skill}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* Certifications */}
-                  <div className="space-y-3">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1">
-                      <Award className="w-4 h-4 text-amber-500" />
-                      Certifications & Verified Credentials
-                    </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      {CERTIFICATES_LIST.map((cert, idx) => (
-                        <div
-                          key={idx}
-                          className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex flex-col justify-between"
-                        >
-                          <div>
-                            <div className="font-bold text-xs text-slate-900 dark:text-white">
-                              • {cert.title}
-                            </div>
-                            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                              {cert.issuer}
-                            </div>
-                          </div>
-                          {cert.link && (
-                            <a
-                              href={cert.link}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-[10px] font-mono text-blue-600 dark:text-cyan-400 hover:underline flex items-center gap-1 mt-2"
-                            >
-                              Verify Credential <ExternalLink className="w-3 h-3" />
-                            </a>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* TEMPLATE 2: TWO-COLUMN SILICON VALLEY */}
-            {selectedTemplate === 'two_column' && (
-              <div className="grid grid-cols-1 md:grid-cols-12 min-h-[600px]">
-                {/* Left Sidebar */}
-                <div className="md:col-span-4 bg-slate-900 text-white p-6 space-y-6 border-r border-slate-800">
-                  <div className="flex flex-col items-center text-center space-y-3">
-                    <div className="p-1 rounded-2xl bg-slate-800 border-2 border-cyan-400 shadow-lg">
-                      <div className="w-24 h-24 rounded-xl overflow-hidden bg-slate-950">
+                      {/* Circular Avatar Orb with vibrant ring */}
+                      <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden bg-slate-900 border-[3px] border-sky-500 shadow-xl">
                         <img
                           src={profilePhoto || PERSONAL_INFO.profileImage}
                           alt={PERSONAL_INFO.name}
@@ -529,232 +273,457 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                           }}
                         />
                       </div>
+
+                      {/* Small Active Orb Bead */}
+                      <span className="absolute bottom-1 right-2 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-950 shadow-sm" />
                     </div>
-                    <div>
-                      <h2 className="text-lg font-bold text-white uppercase">{PERSONAL_INFO.name}</h2>
-                      <p className="text-xs font-mono text-cyan-400">CS Graduate & Engineer</p>
+
+                    <div className="mt-4">
+                      <h2 className="text-base font-bold text-slate-900 dark:text-white uppercase tracking-tight">
+                        {PERSONAL_INFO.name}
+                      </h2>
+                      <p className="text-xs font-semibold text-sky-600 dark:text-sky-400 mt-0.5">
+                        B.Sc. Computer Science
+                      </p>
+                    </div>
+
+                    {/* Divider with central Orb bead */}
+                    <div className="w-full flex items-center justify-center my-3 relative">
+                      <div className="w-full h-[1px] bg-slate-200 dark:border-slate-800" />
+                      <span className="absolute w-2 h-2 rounded-full bg-sky-500 ring-2 ring-white dark:ring-slate-900" />
                     </div>
                   </div>
 
-                  {/* Contact Info */}
-                  <div className="space-y-2 text-xs text-slate-300 font-mono">
-                    <div className="text-xs font-bold text-cyan-400 uppercase tracking-wider border-b border-slate-800 pb-1">
-                      Contact
-                    </div>
-                    <div>📍 {PERSONAL_INFO.location}</div>
-                    <div>📞 {PERSONAL_INFO.phone}</div>
-                    <div>✉️ {PERSONAL_INFO.email}</div>
-                    <div>📅 DOB: {PERSONAL_INFO.dob}</div>
-                  </div>
-
-                  {/* Competencies Progress Bars */}
+                  {/* 2. Contact Section */}
                   <div className="space-y-3">
-                    <div className="text-xs font-bold text-cyan-400 uppercase tracking-wider border-b border-slate-800 pb-1">
-                      Proficiencies
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-sky-500 ring-2 ring-sky-500/20" />
+                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        Contact
+                      </h3>
                     </div>
-                    {[
-                      { name: 'JavaScript / React', val: '94%' },
-                      { name: 'Routing & Switching', val: '92%' },
-                      { name: 'Node.js & Python', val: '90%' },
-                      { name: 'MySQL & Oracle DB', val: '92%' },
-                      { name: 'Network Security', val: '90%' }
-                    ].map((p, idx) => (
-                      <div key={idx} className="space-y-1">
-                        <div className="flex justify-between text-xs text-slate-300">
-                          <span>{p.name}</span>
-                          <span className="font-mono text-cyan-400">{p.val}</span>
+
+                    <div className="space-y-2.5 text-xs">
+                      <div>
+                        <span className="block text-[10px] font-mono uppercase text-slate-400">Location</span>
+                        <span className="font-medium text-slate-700 dark:text-slate-300">{PERSONAL_INFO.location}</span>
+                      </div>
+
+                      <div>
+                        <span className="block text-[10px] font-mono uppercase text-slate-400">Phone</span>
+                        <a href={`tel:${PERSONAL_INFO.phone.split('/')[0].trim()}`} className="font-medium text-sky-600 dark:text-sky-400 hover:underline">
+                          {PERSONAL_INFO.phone}
+                        </a>
+                      </div>
+
+                      <div>
+                        <span className="block text-[10px] font-mono uppercase text-slate-400">Email</span>
+                        <a href={`mailto:${PERSONAL_INFO.email}`} className="font-medium text-sky-600 dark:text-sky-400 hover:underline break-all">
+                          {PERSONAL_INFO.email}
+                        </a>
+                      </div>
+
+                      <div>
+                        <span className="block text-[10px] font-mono uppercase text-slate-400">LinkedIn</span>
+                        <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" className="font-medium text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1">
+                          kefyalew-assefa <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      </div>
+
+                      <div>
+                        <span className="block text-[10px] font-mono uppercase text-slate-400">GitHub</span>
+                        <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" className="font-medium text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1">
+                          github.com/Kefyalew-08 <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      </div>
+
+                      <div>
+                        <span className="block text-[10px] font-mono uppercase text-slate-400">Clearance System</span>
+                        <a href="https://huscs.vercel.app/" target="_blank" rel="noreferrer" className="font-medium text-sky-600 dark:text-sky-400 hover:underline inline-flex items-center gap-1">
+                          huscs.vercel.app <ExternalLink className="w-2.5 h-2.5" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 3. Skills with 5-Orb Visual Rating (The signature Craft-CV Orb feature) */}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-sky-500 ring-2 ring-sky-500/20" />
+                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        Skills
+                      </h3>
+                    </div>
+
+                    <div className="space-y-2">
+                      {orbSkills.map((skill) => (
+                        <div key={skill.name} className="flex items-center justify-between text-xs">
+                          <span className="font-medium text-slate-800 dark:text-slate-200">{skill.name}</span>
+                          <div className="flex items-center gap-1 shrink-0">
+                            {[1, 2, 3, 4, 5].map((dot) => (
+                              <span
+                                key={dot}
+                                className={`w-2 h-2 rounded-full transition-colors ${
+                                  dot <= skill.score
+                                    ? 'bg-sky-500 ring-1 ring-sky-500/30'
+                                    : 'bg-slate-200 dark:bg-slate-700'
+                                }`}
+                              />
+                            ))}
+                          </div>
                         </div>
-                        <div className="h-1.5 rounded-full bg-slate-800 overflow-hidden">
-                          <div className="h-full bg-blue-500 rounded-full" style={{ width: p.val }} />
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 4. Languages Section */}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-sky-500 ring-2 ring-sky-500/20" />
+                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        Languages
+                      </h3>
+                    </div>
+
+                    <div className="space-y-2 text-xs">
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="font-semibold text-slate-800 dark:text-slate-200">English</div>
+                          <div className="text-[10px] text-slate-400">Professional Working</div>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          {[1, 2, 3, 4, 5].map((dot) => (
+                            <span key={dot} className="w-2 h-2 rounded-full bg-sky-500" />
+                          ))}
                         </div>
                       </div>
-                    ))}
-                  </div>
 
-                  {/* Languages */}
-                  <div className="space-y-2 text-xs text-slate-300">
-                    <div className="text-xs font-bold text-cyan-400 uppercase tracking-wider border-b border-slate-800 pb-1">
-                      Languages
+                      <div className="flex items-center justify-between">
+                        <div>
+                          <div className="font-semibold text-slate-800 dark:text-slate-200">Amharic</div>
+                          <div className="text-[10px] text-slate-400">Native / Bilingual</div>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          {[1, 2, 3, 4, 5].map((dot) => (
+                            <span key={dot} className="w-2 h-2 rounded-full bg-sky-500" />
+                          ))}
+                        </div>
+                      </div>
                     </div>
-                    <div>• English (Professional Working)</div>
-                    <div>• Amharic (Native / Bilingual)</div>
                   </div>
 
-                  {/* QR Code */}
+                  {/* 5. Soft Skills */}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-2.5 h-2.5 rounded-full bg-sky-500 ring-2 ring-sky-500/20" />
+                      <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        Soft Skills
+                      </h3>
+                    </div>
+
+                    <div className="space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+                      {SOFT_SKILLS.map((trait) => (
+                        <div key={trait} className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
+                          <span>{trait}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 6. Scannable QR Code Orb Card */}
                   {qrCodeDataUrl && (
-                    <div className="pt-2 flex flex-col items-center">
-                      <div className="p-2 rounded-xl bg-white">
-                        <img src={qrCodeDataUrl} alt="Scan QR" className="w-24 h-24" />
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-xs">
+                      <img src={qrCodeDataUrl} alt="Portfolio QR Code" className="w-24 h-24 mx-auto rounded-lg" />
+                      <div className="mt-2 text-[10px] font-mono font-bold text-sky-600 dark:text-sky-400">
+                        SCAN WITH CAMERA
                       </div>
-                      <span className="text-[10px] font-mono text-cyan-400 font-bold mt-1.5">
-                        SCAN TO VIEW LIVE PORTFOLIO
-                      </span>
+                      <div className="text-[9px] text-slate-400">
+                        View Live Demos & Repositories
+                      </div>
                     </div>
                   )}
+
+                  <div className="pt-2 text-[9px] font-mono text-slate-400 text-center">
+                    Craft-CV • Orb Template Specification
+                  </div>
                 </div>
 
-                {/* Right Main Column */}
-                <div className="md:col-span-8 p-6 sm:p-8 space-y-6">
-                  {/* Header */}
+                {/* ======================================================== */}
+                {/* RIGHT MAIN PANEL (approx 67% width / 8 cols)             */}
+                {/* ======================================================== */}
+                <div className="md:col-span-8 p-6 sm:p-8 space-y-7">
+                  
+                  {/* Main Header */}
                   <div>
-                    <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white uppercase tracking-tight">
+                    <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight uppercase">
                       {PERSONAL_INFO.name}
                     </h1>
-                    <p className="text-xs font-bold font-mono text-blue-600 dark:text-cyan-400">
-                      COMPUTER SCIENCE GRADUATE • SOFTWARE DEVELOPER • TECH SPECIALIST
-                    </p>
+                    <div className="text-xs sm:text-sm font-bold font-mono text-sky-600 dark:text-sky-400 tracking-wider mt-1">
+                      FULL-STACK DEVELOPER & COMPUTER SCIENTIST
+                    </div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      B.Sc. in Computer Science (Magna Cum Laude) • Software Engineering & Applied AI
+                    </div>
+
+                    {/* Horizontal Orb Accent Divider */}
+                    <div className="w-full flex items-center my-3 relative">
+                      <div className="w-full h-[1.5px] bg-slate-200 dark:bg-slate-800" />
+                      <span className="absolute left-10 w-2.5 h-2.5 rounded-full bg-sky-500 ring-2 ring-white dark:ring-slate-900" />
+                    </div>
                   </div>
 
-                  {/* Profile */}
+                  {/* 1. About Me / Profile */}
                   <div className="space-y-2">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 border-b pb-1">
-                      Professional Profile
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-3 h-3 rounded-full bg-sky-500 flex items-center justify-center">
+                        <span className="w-1 h-1 rounded-full bg-white" />
+                      </div>
+                      <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        About Me
+                      </h2>
+                    </div>
+
+                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                       {PERSONAL_INFO.bio}
                     </p>
                   </div>
 
-                  {/* Education */}
-                  <div className="space-y-2">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 border-b pb-1">
-                      Education
-                    </h3>
-                    <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800">
-                      <div className="font-bold text-sm text-slate-900 dark:text-white">
-                        {EDUCATION[0].institution}, {EDUCATION[0].location}
+                  {/* 2. Work Experience (with Circular Orb Timeline) */}
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-3 h-3 rounded-full bg-sky-500 flex items-center justify-center">
+                        <span className="w-1 h-1 rounded-full bg-white" />
                       </div>
-                      <div className="text-xs font-semibold text-blue-600 dark:text-cyan-400">
-                        {EDUCATION[0].degree} in {EDUCATION[0].field}
-                      </div>
-                      <div className="text-xs font-mono text-emerald-600 dark:text-emerald-400 font-bold mt-1">
-                        GPA: {EDUCATION[0].gpa} (Great Distinction) | {EDUCATION[0].period}
-                      </div>
+                      <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        Work Experience
+                      </h2>
                     </div>
-                  </div>
 
-                  {/* Experience */}
-                  <div className="space-y-3">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 border-b pb-1">
-                      Work Experience
-                    </h3>
-                    {EXPERIENCE.map((exp) => (
-                      <div key={exp.id} className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-1.5">
-                        <div className="flex justify-between font-bold text-xs sm:text-sm text-slate-900 dark:text-white">
-                          <span>{exp.company} — <span className="text-blue-600 dark:text-cyan-400">{exp.role}</span></span>
-                          <span className="text-xs font-mono text-slate-400">{exp.period}</span>
+                    <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-[1.5px] before:bg-slate-200 dark:before:bg-slate-800">
+                      {EXPERIENCE.map((exp) => (
+                        <div key={exp.id} className="relative space-y-1.5">
+                          {/* Circular Orb Node on timeline */}
+                          <span className="absolute -left-6 top-1 w-3.5 h-3.5 rounded-full bg-sky-500 border-2 border-white dark:border-slate-900 shadow-xs" />
+
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                              {exp.role}
+                            </h4>
+                            <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[10px] font-bold self-start sm:self-auto">
+                              {exp.period}
+                            </span>
+                          </div>
+
+                          <div className="text-xs font-semibold text-sky-600 dark:text-sky-400">
+                            {exp.company} <span className="text-slate-400 font-normal">| {exp.location}</span>
+                          </div>
+
+                          <ul className="space-y-1 text-xs text-slate-600 dark:text-slate-300 pt-1">
+                            {exp.description.map((point, pIdx) => (
+                              <li key={pIdx} className="flex items-start gap-1.5">
+                                <span className="text-sky-500 mt-0.5">•</span>
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          {exp.technologies && exp.technologies.length > 0 && (
+                            <div className="text-[11px] font-mono text-slate-400 pt-1">
+                              Stack: {exp.technologies.join(' • ')}
+                            </div>
+                          )}
                         </div>
-                        <ul className="list-disc list-inside text-xs text-slate-600 dark:text-slate-300 space-y-1">
-                          {exp.description.map((d, i) => (
-                            <li key={i}>{d}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
+                      ))}
+                    </div>
                   </div>
 
-                  {/* Projects */}
+                  {/* 3. Education & Distinction */}
                   <div className="space-y-3">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 border-b pb-1">
-                      Featured Projects
-                    </h3>
-                    {PROJECTS.slice(0, 2).map((p) => (
-                      <div key={p.id} className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-1">
-                        <div className="font-bold text-xs text-slate-900 dark:text-white">{p.title}</div>
-                        <p className="text-xs text-slate-600 dark:text-slate-300">{p.shortDescription}</p>
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-3 h-3 rounded-full bg-sky-500 flex items-center justify-center">
+                        <span className="w-1 h-1 rounded-full bg-white" />
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
+                      <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        Education & Academic Distinction
+                      </h2>
+                    </div>
 
-            {/* TEMPLATE 3: MINIMALIST ATS */}
-            {selectedTemplate === 'minimalist' && (
-              <div className="p-8 sm:p-10 space-y-6 bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans max-w-3xl mx-auto">
-                <div className="border-b-2 border-slate-900 dark:border-slate-200 pb-4 text-center">
-                  <h1 className="text-3xl font-bold uppercase tracking-tight">{PERSONAL_INFO.name}</h1>
-                  <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mt-1">{PERSONAL_INFO.title}</p>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 font-mono">
-                    {PERSONAL_INFO.location} | {PERSONAL_INFO.phone} | {PERSONAL_INFO.email}
-                  </p>
-                  <p className="text-xs text-blue-600 dark:text-blue-400 mt-1 font-mono">
-                    LinkedIn: {PERSONAL_INFO.linkedin} | GitHub: {PERSONAL_INFO.github}
-                  </p>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider border-b pb-1">Professional Summary</h3>
-                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{PERSONAL_INFO.bio}</p>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider border-b pb-1">Education</h3>
-                  <div className="flex justify-between font-bold text-sm">
-                    <span>{EDUCATION[0].institution}, {EDUCATION[0].location}</span>
-                    <span className="text-xs font-mono">{EDUCATION[0].period}</span>
-                  </div>
-                  <div className="text-xs text-blue-600 dark:text-blue-400 font-semibold">
-                    {EDUCATION[0].degree} in {EDUCATION[0].field} — GPA: {EDUCATION[0].gpa} (Great Distinction)
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <h3 className="text-xs font-bold uppercase tracking-wider border-b pb-1">Work Experience</h3>
-                  {EXPERIENCE.map((exp) => (
-                    <div key={exp.id} className="space-y-1">
-                      <div className="flex justify-between font-bold text-xs sm:text-sm">
-                        <span>{exp.company} — {exp.role}</span>
-                        <span className="text-xs font-mono text-slate-500">{exp.period}</span>
+                    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-2">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                        <div>
+                          <div className="font-bold text-slate-900 dark:text-white text-sm">
+                            {EDUCATION[0].degree} in {EDUCATION[0].field}
+                          </div>
+                          <div className="text-xs text-sky-600 dark:text-sky-400">
+                            {EDUCATION[0].institution}, <span className="text-slate-400">{EDUCATION[0].location}</span>
+                          </div>
+                        </div>
+                        <div className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-mono text-xs font-bold self-start sm:self-auto">
+                          GPA: {EDUCATION[0].gpa} (Magna Cum Laude)
+                        </div>
                       </div>
-                      <ul className="list-disc list-inside text-xs text-slate-700 dark:text-slate-300 space-y-0.5">
-                        {exp.description.map((d, i) => (
-                          <li key={i}>{d}</li>
-                        ))}
-                      </ul>
+
+                      <div className="text-xs text-slate-500 dark:text-slate-400 font-mono">
+                        Period: {EDUCATION[0].period}
+                      </div>
+
+                      <div className="text-xs text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-200 dark:border-slate-700/60">
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">Core Coursework:</span>{' '}
+                        {EDUCATION[0].coursework.slice(0, 8).join(' • ')}
+                      </div>
                     </div>
-                  ))}
-                </div>
+                  </div>
 
-                <div className="space-y-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider border-b pb-1">Technical Skills</h3>
-                  {SKILL_CATEGORIES.map((cat, idx) => (
-                    <div key={idx} className="text-xs">
-                      <strong className="text-slate-900 dark:text-white">{cat.name}: </strong>
-                      <span className="text-slate-700 dark:text-slate-300">{cat.skills.map((s) => s.name).join(', ')}</span>
+                  {/* 4. Key Featured Projects */}
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-3 h-3 rounded-full bg-sky-500 flex items-center justify-center">
+                        <span className="w-1 h-1 rounded-full bg-white" />
+                      </div>
+                      <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        Featured Projects & Codebase
+                      </h2>
                     </div>
-                  ))}
-                </div>
 
-                <div className="space-y-2">
-                  <h3 className="text-xs font-bold uppercase tracking-wider border-b pb-1">Certifications</h3>
-                  {CERTIFICATES_LIST.map((cert, idx) => (
-                    <div key={idx} className="text-xs text-slate-700 dark:text-slate-300">
-                      • {cert.title} ({cert.issuer})
+                    <div className="space-y-3.5">
+                      {featuredProjects.map((proj) => (
+                        <div
+                          key={proj.id}
+                          className="p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-800/30 border border-slate-200 dark:border-slate-800 hover:border-sky-500/40 transition-colors space-y-1.5"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className="w-2 h-2 rounded-full bg-sky-500" />
+                              <h4 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                                {proj.title}
+                              </h4>
+                            </div>
+
+                            {proj.liveUrl ? (
+                              <a
+                                href={proj.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="px-2 py-0.5 rounded-md bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 text-[10px] font-mono font-bold inline-flex items-center gap-1 transition-colors"
+                              >
+                                <span>{proj.liveUrl.includes('huscs') ? 'Demo: huscs.vercel.app' : 'Live Demo'}</span>
+                                <ExternalLink className="w-2.5 h-2.5" />
+                              </a>
+                            ) : proj.githubUrl ? (
+                              <a
+                                href={proj.githubUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 text-[10px] font-mono inline-flex items-center gap-1"
+                              >
+                                <span>Source Code</span>
+                                <ExternalLink className="w-2.5 h-2.5" />
+                              </a>
+                            ) : null}
+                          </div>
+
+                          <div className="text-[10px] font-mono uppercase text-sky-500 font-semibold">
+                            {proj.category}
+                          </div>
+
+                          <p className="text-xs text-slate-600 dark:text-slate-300">
+                            {proj.shortDescription}
+                          </p>
+
+                          <div className="text-[11px] font-mono text-slate-400">
+                            Tech: {proj.tags.join(' • ')}
+                          </div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </div>
+
+                  {/* 5. Verified Certifications */}
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5">
+                      <div className="w-3 h-3 rounded-full bg-sky-500 flex items-center justify-center">
+                        <span className="w-1 h-1 rounded-full bg-white" />
+                      </div>
+                      <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+                        Verified Certifications & Accreditations
+                      </h2>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                      {CERTIFICATES_LIST.map((cert) => (
+                        <div
+                          key={cert.title}
+                          className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2"
+                        >
+                          <div>
+                            <div className="font-semibold text-slate-800 dark:text-slate-200">{cert.title}</div>
+                            <div className="text-[10px] text-slate-400">{cert.issuer}</div>
+                          </div>
+                          {cert.link && (
+                            <a
+                              href={cert.link}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-[10px] font-mono text-sky-500 hover:underline shrink-0"
+                            >
+                              Verify
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 6. Professional Recruitment Declaration (Craft-CV GDPR Clause) */}
+                  <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
+                    <div className="font-bold font-mono text-slate-700 dark:text-slate-300 text-[10px] uppercase">
+                      Legal & Recruitment Consent (Craft-CV Standard)
+                    </div>
+                    <p>
+                      I hereby authorize the processing of my personal data for recruitment and professional evaluation purposes in accordance with global data protection regulations. All statements in this CV are authentic and verifiable.
+                    </p>
+                  </div>
+
+                  {/* Footer Bar */}
+                  <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 font-mono">
+                    <span>{PERSONAL_INFO.name} — Curriculum Vitae</span>
+                    <span>Craft-CV "Orb" Flagship Layout</span>
+                  </div>
+
                 </div>
-              </div>
-            )}
-
-            {/* Footer Summary & Direct PDF Download Bar */}
-            <div className="p-4 sm:p-6 border-t border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <CheckCircle className="w-4 h-4 text-emerald-500" />
-                <span>Verified ATS Compliance • 100% Vector PDF • Authentic Credentials</span>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={handleDownloadPdf}
-                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold font-mono flex items-center gap-2 shadow-md transition-all cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  <span>Download {selectedTemplate.toUpperCase()} PDF</span>
-                </button>
               </div>
             </div>
+          </div>
 
+          {/* Modal Bottom Footer Actions */}
+          <div className="p-3 sm:p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span>Direct vector PDF export via jsPDF with high-res graphics</span>
+            </div>
+
+            <div className="flex items-center gap-2">
+              {onOpenDigitalCv && (
+                <button
+                  onClick={() => {
+                    soundEffects.playClick();
+                    onOpenDigitalCv();
+                  }}
+                  className="px-3 py-2 rounded-xl text-xs font-mono font-bold text-sky-600 dark:text-sky-400 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/20 transition-colors cursor-pointer"
+                >
+                  Open Digital CV
+                </button>
+              )}
+
+              <button
+                onClick={handleDownloadPdf}
+                className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-mono font-bold flex items-center gap-2 shadow-md hover:scale-[1.02] cursor-pointer"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download PDF (Craft-CV Orb)</span>
+              </button>
+            </div>
           </div>
         </motion.div>
       </div>

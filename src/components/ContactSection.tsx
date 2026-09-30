@@ -224,9 +224,6 @@ Sent via Portfolio: ${typeof window !== 'undefined' ? window.location.origin : '
               <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
                 <div>
                   <h3 className="text-xl font-bold tracking-tight">Send Me a Message</h3>
-                  <p className={`text-xs mt-1 ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
-                    Real-time dispatch to <span className="font-mono font-semibold text-indigo-500 dark:text-cyan-400">{PERSONAL_INFO.email}</span>
-                  </p>
                 </div>
                 <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-[11px] font-mono">
                   <button
@@ -419,10 +416,6 @@ Sent via Portfolio: ${typeof window !== 'undefined' ? window.location.origin : '
                       )}
                     </button>
                   </div>
-
-                  <p className="text-[11px] font-mono text-slate-400 text-center pt-1">
-                    Directly pre-populates recipient <span className="text-slate-500 dark:text-slate-300 font-semibold">{PERSONAL_INFO.email}</span> with your subject and message.
-                  </p>
                 </form>
               )}
 

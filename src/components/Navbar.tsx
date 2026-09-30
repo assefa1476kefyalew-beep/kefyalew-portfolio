@@ -142,7 +142,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 soundEffects.playTerminalBeep();
                 onOpenTerminal();
               }}
-              className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 text-emerald-400 hover:bg-slate-800 border border-slate-700/80 shadow-sm transition-all hover:scale-105"
+              className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-900 text-emerald-400 hover:bg-slate-800 border border-slate-700/80 shadow-sm transition-all hover:scale-105 cursor-pointer"
               title="Launch Interactive Terminal (Ctrl+K)"
             >
               <Terminal className="w-3.5 h-3.5" />
@@ -282,6 +282,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
+
+
     </header>
   );
 };

@@ -4,7 +4,7 @@ import { DEFAULT_PHOTO_BASE64 } from '../utils/defaultPhoto';
 
 export const PERSONAL_INFO = {
   name: "Kefyalew Assefa",
-  title: "Computer Science Graduate | Software & Network Engineer",
+  title: "Full-Stack Developer • Computer Scientist",
   email: "assefakefyalew08@gmail.com",
   phone: "+251 989 936 514 / +251 955 526 514",
   phones: ["+251989936514", "+251955526514"],
@@ -99,6 +99,28 @@ export const SOFT_SKILLS: string[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: "hu-student-clearance",
+    title: "Hawassa University Student Clearance System",
+    shortDescription: "Centralized full-stack clearance management web portal automating student graduation approvals, department checkouts, and digital clearance certificates.",
+    fullDescription: "Designed and engineered an automated student clearance management system for Hawassa University. The platform digitizes paper-based graduation and semester exit procedures, providing synchronized clearance workflows across academic departments, university library, dormitory proctor, sports office, finance, and the registrar. Includes automated hold detection, fee reconciliation, role-based departmental approval dashboards, and tamper-resistant digital clearance certificates.",
+    category: "Full-Stack",
+    tags: ["PHP", "MySQL", "JavaScript", "HTML5/CSS3", "Bootstrap / Tailwind", "Apache", "RBAC"],
+    image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1000",
+    githubUrl: "https://github.com/Kefyalew-08",
+    liveUrl: "https://huscs.vercel.app/",
+    featured: true,
+    highlights: [
+      "Automated multi-department approval pipelines across Library, Registrar, Proctor, and Department heads",
+      "Designed normalized relational MySQL database ensuring transaction integrity and fast student status lookups",
+      "Implemented Role-Based Access Control (RBAC) protecting sensitive academic, financial, and student records"
+    ],
+    architecture: [
+      "Frontend: Responsive Student & Department Portal (JavaScript, HTML5/CSS3, Tailwind)",
+      "Backend: RESTful API Controllers & Clearance Workflow Engine (PHP / Node.js)",
+      "Database: Relational MySQL Database with Transaction Auditing & Foreign Keys"
+    ]
+  },
+  {
     id: "telecom-portal",
     title: "Customer Identity & Subscription Management System",
     shortDescription: "Enterprise web application for subscriber registration, identity validation, and automated records synchronization with central telecommunications databases.",
@@ -166,6 +188,28 @@ export const PROJECTS: Project[] = [
     demoType: "code-scanner"
   },
   {
+    id: "human-disease-detection",
+    title: "Human Disease Detection System",
+    shortDescription: "Machine learning diagnostic system analyzing clinical indicators, patient symptoms, and healthcare datasets to detect and classify diseases early.",
+    fullDescription: "An intelligent healthcare machine learning diagnostic system designed to assist in early disease identification and clinical symptom evaluation. Leverages supervised learning classifiers (Random Forest, Support Vector Machines, XGBoost, and Logistic Regression) trained on patient diagnostic markers to predict conditions such as diabetes, cardiovascular disease, liver ailments, and kidney disorders. Features automated clinical data preprocessing, feature normalization, missing value imputation, class imbalance resolution via SMOTE, and probabilistic risk profiling.",
+    category: "AI & ML",
+    tags: ["Python", "Machine Learning", "Scikit-Learn", "TensorFlow", "Pandas", "NumPy", "FastAPI / Flask", "Healthcare AI"],
+    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1000",
+    githubUrl: "https://github.com/Kefyalew-08",
+    liveUrl: "https://github.com/Kefyalew-08",
+    featured: true,
+    highlights: [
+      "Trained and evaluated multi-class classification models achieving high diagnostic accuracy and ROC-AUC scores across clinical datasets",
+      "Built resilient preprocessing pipelines with feature scaling, cross-validation, and class imbalance handling (SMOTE)",
+      "Engineered an intuitive symptom and biomarker evaluator providing probabilistic disease risk ratings and diagnostic breakdowns"
+    ],
+    architecture: [
+      "ML Core: Python, Scikit-Learn, TensorFlow with hyperparameter optimization",
+      "API Layer: RESTful prediction endpoints for real-time symptom evaluation",
+      "Interface: Clean clinical dashboard with risk gauges and metric summaries"
+    ]
+  },
+  {
     id: "algoviz-cs",
     title: "CS Algorithms & Data Structures Visualizer",
     shortDescription: "Interactive educational visualizer for Sorting algorithms, Graph traversals (BFS/DFS), and Binary Search Trees.",
@@ -213,130 +257,160 @@ export const EDUCATION: EducationItem[] = [
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
-    id: "software-developer",
-    role: "Software Developer",
-    company: "InnovaTech Solutions",
+    id: "addis-mesob",
+    role: "Software Admin",
+    company: "Addis MESOB",
     location: "Addis Ababa, Ethiopia",
-    period: "21/05/2025 – 26/11/2025",
+    period: "03.2026 - present",
     type: "Full-Time",
     description: [
-      "Engineered and maintained robust, responsive web and software applications using modern programming frameworks.",
-      "Architected secure RESTful APIs, optimized database operations, and implemented core backend services.",
-      "Collaborated on software lifecycle tasks including technical requirements, code reviews, debugging, and continuous delivery."
+      "Administrating the softwares."
     ],
-    technologies: ["React", "Node.js", "JavaScript / TypeScript", "Python", "MySQL", "REST APIs", "Git"]
+    technologies: ["Software Administration", "System Monitoring", "Application Maintenance"]
+  },
+  {
+    id: "innova-tech",
+    role: "Software developer",
+    company: "Innova Tech Solution",
+    location: "Addis Ababa, Ethiopia",
+    period: "05.2025 - 11.2025",
+    type: "Full-Time",
+    description: [
+      "Software Development"
+    ],
+    technologies: ["React", "JavaScript", "Node.js", "Python", "Web Development"]
   },
   {
     id: "ethiotelecom",
-    role: "NID Specialist",
+    role: "NID",
     company: "Ethiotelecom",
     location: "Ethiopia",
-    period: "07.2024 – 03.2025",
+    period: "07.2024 - 03.2025",
     type: "Full-Time",
     description: [
-      "Registered, approved or rejected customer identification data in central subscriber systems.",
-      "Updated and corrected customer records ensuring high data integrity and consistency across enterprise databases.",
-      "Uploaded and synchronized verified customer records to telecommunication management databases."
+      "Register, Approve or Reject, Update and Correct customer data and Upload customer data to the system."
     ],
-    technologies: ["Database Management", "Customer Data Systems", "Data Integrity & Validation", "System Administration"]
+    technologies: ["Customer Data", "Database Management", "System Administration", "NID Verification"]
   },
   {
     id: "coop-bank",
-    role: "Network & Systems Engineering Intern",
-    company: "Cooperative Bank of Oromia (COOP)",
+    role: "Internship",
+    company: "Cooperative Bank of Oromia(COOP)",
     location: "Ethiopia",
-    period: "03.2024 – 06.2024",
+    period: "03.2024 - 06.2024",
     type: "Internship",
     description: [
-      "Performed enterprise network installation, hardware configuration, switching, and routing across bank branch locations.",
-      "Monitored transaction management workflows and supported core banking infrastructure stability.",
-      "Supported mobile banking management platforms, troubleshooting connectivity issues and ensuring service uptime."
+      "Network Installation, Switching and Routing, Transaction Management and Mobile Banking Management"
     ],
-    technologies: ["Routing & Switching", "Network Installation", "Transaction Management", "Mobile Banking", "Network Security"]
+    technologies: ["Network Installation", "Switching & Routing", "Transaction Management", "Mobile Banking"]
   }
 ];
 
 export const ACHIEVEMENTS: Achievement[] = [
   {
+    title: "Hawassa University award for Great Distinction",
+    issuer: "Hawassa University",
+    date: "07/2024",
+    description: "Awarded for exceptional academic achievement with a cumulative GPA of 3.78 in Computer Science.",
+    badge: "Great Distinction"
+  },
+  {
+    title: "All 5 million Ethiopian Coders",
+    issuer: "Ministry of Innovation and Technology",
+    date: "Certified",
+    description: "Successfully completed the national 5 Million Ethiopian Coders initiative in programming and digital innovation.",
+    badge: "5M Coders"
+  },
+  {
     title: "Network Security and Network Automation",
     issuer: "CISCO on Coursera",
     date: "Certified",
-    description: "Comprehensive certification covering enterprise network security protocols, firewall routing, and automated network provisioning.",
+    description: "Enterprise network security protocols, firewall routing, and automated network provisioning.",
     badge: "CISCO Certified"
-  },
-  {
-    title: "Real-Time Cyber Threat Detection and Mitigation",
-    issuer: "New York University (NYU) on Coursera",
-    date: "Certified",
-    description: "Specialized in proactive threat intelligence, real-time intrusion monitoring, incident containment, and cyber mitigation.",
-    badge: "NYU Cyber"
-  },
-  {
-    title: "Foundations of Cybersecurity",
-    issuer: "Google on Coursera",
-    date: "Certified",
-    description: "Security ethics, network defense, threat modeling, SIEM tools, and core information assurance practices.",
-    badge: "Google Certified"
-  },
-  {
-    title: "Introduction to Back-End Development",
-    issuer: "Meta on Coursera",
-    date: "Certified",
-    description: "Server architecture, relational database management, Python/Django/Node backend development, and REST APIs.",
-    badge: "Meta Certified"
   },
   {
     title: "Dereja Academy Accelerator Program (DAAP)",
     issuer: "Dereja Academy",
     date: "Graduated",
-    description: "Intensive professional leadership, communication, analytical problem-solving, and career acceleration program.",
+    description: "Professional workplace skills, leadership, and technical career acceleration.",
     badge: "DAAP Graduate"
   },
   {
     title: "Employability Skill and Job Readiness Training",
-    issuer: "Dereja Academy, MasterCard Foundation & Hawassa University",
+    issuer: "Dereja academy, MasterCard Foundation and Hawassa University",
     date: "Completed",
-    description: "Workplace readiness, corporate communications, analytical problem solving, and technical execution.",
+    description: "Corporate communication, collaborative project management, and job readiness training.",
     badge: "MasterCard Fdn"
+  },
+  {
+    title: "Real-Time Cyber Threat Detection and Mitigation",
+    issuer: "New York University on Coursera",
+    date: "Certified",
+    description: "Intrusion detection systems, threat analysis, real-time cyber mitigation.",
+    badge: "NYU Cyber"
   }
 ];
 
 export const CERTIFICATES_LIST = [
   {
-    title: "Network Security and Network Automation",
+    title: "Hawassa University award for Great Distiniction.",
+    issuer: "Hawassa University",
+    link: "",
+    code: "HU-DISTINCTION"
+  },
+  {
+    title: "All 5 million Ethiopian Coders .",
+    issuer: "5 Million Ethiopian Coders Initiative",
+    link: "",
+    code: "5M-ETHIOPIA"
+  },
+  {
+    title: "Network Security and Network Automation Prepared by CISCO on Coursera,",
     issuer: "CISCO on Coursera",
     link: "https://www.coursera.org/verify/GC5EYH739HNZ",
     code: "GC5EYH739HNZ"
   },
   {
-    title: "Real-Time Cyber Threat Detection and Mitigation",
-    issuer: "New York University on Coursera",
-    link: "https://www.coursera.org/verify/ZUHTSQKSNRSL",
-    code: "ZUHTSQKSNRSL"
-  },
-  {
-    title: "Foundations of Cybersecurity",
-    issuer: "Google on Coursera",
-    link: "https://www.coursera.org/verify/33BT3RU3BMSC",
-    code: "33BT3RU3BMSC"
-  },
-  {
-    title: "Introduction to Back-End Development",
-    issuer: "Meta on Coursera",
-    link: "https://www.coursera.org/verify/5R9UHXXAFNUN",
-    code: "5R9UHXXAFNUN"
-  },
-  {
-    title: "Dereja Academy Accelerator Program (DAAP)",
+    title: "Dereja Academy Accelerator Program(DAAP) by Dereja Academy.",
     issuer: "Dereja Academy",
     link: "",
     code: "DAAP"
   },
   {
-    title: "Employability Skill and Job Readiness Training",
-    issuer: "Dereja Academy, MasterCard Foundation and Hawassa University",
+    title: "Employability Skill and Job Readiness Training by Dereja academy, MasterCard Foundation and Hawassa University.",
+    issuer: "Dereja academy, MasterCard Foundation and Hawassa University",
     link: "",
     code: "DA-MCF-HU"
+  },
+  {
+    title: "Real-Time Cyber Threat Detection and Mitigation Prepared by New York University on Coursera,",
+    issuer: "New York University on Coursera",
+    link: "https://www.coursera.org/verify/ZUHTSQKSNRSL",
+    code: "ZUHTSQKSNRSL"
+  },
+  {
+    title: "Foundations of Cybersecurity Prepared by Google on Coursera,",
+    issuer: "Google on Coursera",
+    link: "https://www.coursera.org/verify/33BT3RU3BMSC",
+    code: "33BT3RU3BMSC"
+  },
+  {
+    title: "Introduction to Back-End Development Prepared by Meta on Coursera,",
+    issuer: "Meta on Coursera",
+    link: "https://www.coursera.org/verify/5R9UHXXAFNUN",
+    code: "5R9UHXXAFNUN"
+  },
+  {
+    title: "The Nature of Data and Relational Database Design Prepared by University of California on coursera,",
+    issuer: "University of California on coursera",
+    link: "https://coursera.org/verify/DUW4GK2ZBREK",
+    code: "DUW4GK2ZBREK"
+  },
+  {
+    title: "The Bits and Bytes of Computer Networking Prepared by Google on coursera,",
+    issuer: "Google on coursera",
+    link: "https://coursera.org/verify/USXY9SUEYDJS",
+    code: "USXY9SUEYDJS"
   }
 ];
 

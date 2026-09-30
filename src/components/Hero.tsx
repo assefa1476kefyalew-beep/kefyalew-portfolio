@@ -4,6 +4,8 @@ import {
   Terminal, 
   ArrowRight, 
   Download, 
+  Eye,
+  FileText,
   Sparkles, 
   CheckCircle2, 
   Code, 
@@ -26,6 +28,7 @@ import {
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { soundEffects } from '../utils/audio';
+import { downloadPdfResume } from '../utils/generatePdf';
 
 interface HeroProps {
   darkMode: boolean;
@@ -263,20 +266,38 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>Interactive CLI</span>
               </button>
 
-              <button
-                onClick={() => {
-                  soundEffects.playClick();
-                  onOpenResume();
-                }}
-                className={`px-5 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 transition-all border ${
-                  darkMode
-                    ? 'bg-slate-900/80 hover:bg-slate-800 text-slate-200 border-slate-700'
-                    : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300 shadow-sm'
-                }`}
-              >
-                <Download className="w-4 h-4 text-indigo-500" />
-                <span>Resume CV</span>
-              </button>
+              {/* Download CV (Craft-CV Orb) & Preview */}
+              <div className="inline-flex rounded-xl shadow-sm">
+                <button
+                  onClick={() => {
+                    soundEffects.playSuccess();
+                    downloadPdfResume('orb');
+                  }}
+                  className={`px-4 sm:px-5 py-3 rounded-l-xl text-sm font-semibold flex items-center gap-2 transition-all border border-r-0 cursor-pointer ${
+                    darkMode
+                      ? 'bg-slate-900/90 hover:bg-slate-800 text-slate-200 border-slate-700 hover:text-white'
+                      : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300 shadow-sm'
+                  }`}
+                  title="Download Official CV (Craft-CV Orb PDF)"
+                >
+                  <Download className="w-4 h-4 text-indigo-500" />
+                  <span>Download CV</span>
+                </button>
+                <button
+                  onClick={() => {
+                    soundEffects.playClick();
+                    onOpenResume();
+                  }}
+                  className={`px-3 py-3 rounded-r-xl text-sm transition-all border cursor-pointer ${
+                    darkMode
+                      ? 'bg-slate-900/90 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border-slate-700'
+                      : 'bg-white hover:bg-slate-50 text-slate-500 hover:text-slate-800 border-slate-300 shadow-sm'
+                  }`}
+                  title="Preview CV / View Details"
+                >
+                  <Eye className="w-4 h-4" />
+                </button>
+              </div>
             </motion.div>
 
             {/* Quick Social & Contact Icons */}
@@ -373,7 +394,7 @@ export const Hero: React.FC<HeroProps> = ({
                 />
               )}
 
-              {/* Floating Badge 1: Top-Back of Photo: Enterprise Experience */}
+              {/* Floating Badge 1: Top-Right of Photo: Full-Stack Developer */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -382,12 +403,12 @@ export const Hero: React.FC<HeroProps> = ({
                   darkMode ? 'bg-slate-900/95 border-slate-700/80 text-white' : 'bg-white/95 border-slate-200 text-slate-800'
                 }`}
               >
-                <div className="p-2 sm:p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 font-bold shrink-0">
-                  <Cpu className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="p-2 sm:p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 dark:bg-cyan-500/10 dark:text-cyan-400 font-bold shrink-0">
+                  <Code2 className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <div className="text-xs sm:text-sm font-bold font-mono">Ethiotelecom & COOP</div>
-                  <div className="text-[10px] sm:text-xs text-cyan-400 font-medium">Enterprise Experience</div>
+                  <div className="text-xs sm:text-sm font-bold font-mono">Full-Stack Developer</div>
+                  <div className="text-[10px] sm:text-xs text-indigo-500 dark:text-cyan-400 font-medium">Computer Scientist</div>
                 </div>
               </motion.div>
 
