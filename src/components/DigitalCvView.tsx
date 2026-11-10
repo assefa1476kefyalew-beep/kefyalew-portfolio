@@ -115,17 +115,17 @@ export const DigitalCvView: React.FC<DigitalCvViewProps> = ({
             <span>Save Contact</span>
           </button>
 
-          {/* Download Official PDF (Craft-CV Orb) */}
+          {/* Download Official PDF */}
           <button
             onClick={() => {
               soundEffects.playSuccess();
               downloadPdfResume('orb');
             }}
             className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold font-mono bg-blue-600 hover:bg-blue-500 text-white shadow-md transition-all cursor-pointer hover:scale-[1.02]"
-            title="Download PDF in Craft-CV Orb Template"
+            title="Download attached official CV PDF"
           >
             <Download className="w-4 h-4" />
-            <span>Craft-CV Orb PDF</span>
+            <span>Official CV PDF</span>
           </button>
         </div>
       </div>

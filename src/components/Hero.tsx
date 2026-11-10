@@ -278,7 +278,7 @@ export const Hero: React.FC<HeroProps> = ({
                       ? 'bg-slate-900/90 hover:bg-slate-800 text-slate-200 border-slate-700 hover:text-white'
                       : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300 shadow-sm'
                   }`}
-                  title="Download Official CV (Craft-CV Orb PDF)"
+                  title="Download Official CV PDF"
                 >
                   <Download className="w-4 h-4 text-indigo-500" />
                   <span>Download CV</span>

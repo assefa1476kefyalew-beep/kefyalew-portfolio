@@ -15,6 +15,7 @@ import {
   generateJsonResume, 
   generateMarkdownResume, 
   generatePlainTextResume,
+  ATTACHED_CV_PATH,
   ResumeTemplateType 
 } from '../utils/generatePdf';
 
@@ -33,7 +34,8 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
   profilePhoto,
   onOpenDigitalCv
 }) => {
-  // Exclusively using Craft-CV "Orb" template as requested
+  // View mode: default to the official attached PDF document
+  const [viewMode, setViewMode] = useState<'pdf' | 'interactive'>('pdf');
   const [selectedTemplate] = useState<ResumeTemplateType>('orb');
   const [qrCodeDataUrl, setQrCodeDataUrl] = useState<string>('');
   const [copiedMarkdown, setCopiedMarkdown] = useState<boolean>(false);
@@ -172,10 +174,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               <button
                 onClick={handleDownloadPdf}
                 className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold font-mono flex items-center gap-2 shadow-lg shadow-sky-600/20 hover:scale-[1.02] active:scale-98 transition-all cursor-pointer"
-                title="Download PDF in Craft-CV Orb Template"
+                title="Download the attached official CV PDF"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download Craft-CV Orb PDF</span>
+                <span>Download Official CV PDF</span>
               </button>
 
               <button
@@ -184,7 +186,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 title="Open PDF in New Tab / Print"
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Preview</span>
+                <span className="hidden sm:inline">Preview PDF</span>
               </button>
 
               <button
@@ -225,24 +227,87 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             </div>
           </div>
 
-          {/* Subheader Template Confirmation Pill Bar */}
-          <div className="px-4 sm:px-6 py-2 bg-sky-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-sky-500 animate-pulse" />
-              <span className="text-slate-700 dark:text-slate-300 font-semibold">Active Template:</span>
-              <span className="font-bold text-sky-600 dark:text-sky-400">Craft-CV "Orb" (Universal Two-Column)</span>
+          {/* Subheader: View Mode Switcher (Attached Official PDF vs Interactive View) */}
+          <div className="px-4 sm:px-6 py-2.5 bg-sky-50 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+            <div className="flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+              <button
+                onClick={() => {
+                  soundEffects.playClick();
+                  setViewMode('pdf');
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-all cursor-pointer flex items-center gap-1.5 ${
+                  viewMode === 'pdf'
+                    ? 'bg-sky-600 text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Official Attached PDF</span>
+              </button>
+              <button
+                onClick={() => {
+                  soundEffects.playClick();
+                  setViewMode('interactive');
+                }}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-all cursor-pointer flex items-center gap-1.5 ${
+                  viewMode === 'interactive'
+                    ? 'bg-sky-600 text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>Interactive HTML View</span>
+              </button>
             </div>
+
             <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-[11px]">
-              <span>2 Pages</span>
+              <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                Attached Official File Verified
+              </span>
               <span>•</span>
-              <span>A4 Dimensions</span>
-              <span>•</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">ATS Verified 99%</span>
+              <span className="font-mono">KEFYALEW__ASSEFA_CV_3462e7ed.pdf</span>
             </div>
           </div>
 
-          {/* Authentic Craft-CV "Orb" Interactive In-App Document View */}
-          <div className="p-2 sm:p-6 md:p-8 overflow-y-auto overflow-x-hidden font-sans text-slate-700 dark:text-slate-200 text-sm bg-slate-100/60 dark:bg-slate-950/80 w-full max-w-full">
+          {/* Conditional View: PDF Document Embed vs Interactive View */}
+          {viewMode === 'pdf' ? (
+            <div className="p-3 sm:p-6 w-full flex-1 min-h-[68vh] flex flex-col items-center bg-slate-100/60 dark:bg-slate-950/80">
+              <div className="w-full max-w-4xl h-[68vh] sm:h-[72vh] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-xl bg-slate-950 flex flex-col">
+                <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-300 shrink-0">
+                  <span className="flex items-center gap-2 text-cyan-400 font-bold truncate">
+                    <FileText className="w-4 h-4 shrink-0 text-sky-400" />
+                    <span>KEFYALEW__ASSEFA_CV_3462e7ed.pdf</span>
+                  </span>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      onClick={handleOpenPdf}
+                      className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer"
+                      title="Open PDF in new tab"
+                    >
+                      <ExternalLink className="w-3 h-3" />
+                      <span>Full Page</span>
+                    </button>
+                    <button
+                      onClick={handleDownloadPdf}
+                      className="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold flex items-center gap-1 transition-colors shadow-sm cursor-pointer"
+                      title="Download this PDF directly"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>Download</span>
+                    </button>
+                  </div>
+                </div>
+                <iframe
+                  src={`${ATTACHED_CV_PATH}#view=FitH&toolbar=1`}
+                  className="w-full h-full flex-1 border-0 bg-white"
+                  title="Official Kefyalew Assefa CV PDF"
+                />
+              </div>
+            </div>
+          ) : (
+            /* Authentic Craft-CV "Orb" Interactive In-App Document View */
+            <div className="p-2 sm:p-6 md:p-8 overflow-y-auto overflow-x-hidden font-sans text-slate-700 dark:text-slate-200 text-sm bg-slate-100/60 dark:bg-slate-950/80 w-full max-w-full">
             
             {/* Paper Container (Styled to reflect A4 Craft-CV Orb design) */}
             <div className="max-w-4xl mx-auto w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
@@ -695,12 +760,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               </div>
             </div>
           </div>
+          )}
 
           {/* Modal Bottom Footer Actions */}
           <div className="p-3 sm:p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>Direct vector PDF export via jsPDF with high-res graphics</span>
+              <span>Official Attached File: KEFYALEW__ASSEFA_CV_3462e7ed.pdf</span>
             </div>
 
             <div className="flex items-center gap-2">
@@ -721,7 +787,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-mono font-bold flex items-center gap-2 shadow-md hover:scale-[1.02] cursor-pointer"
               >
                 <Download className="w-4 h-4" />
-                <span>Download PDF (Craft-CV Orb)</span>
+                <span>Download Official CV PDF</span>
               </button>
             </div>
           </div>

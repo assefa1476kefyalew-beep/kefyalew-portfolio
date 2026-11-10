@@ -2003,35 +2003,36 @@ export function createResumePdfDoc(template: ResumeTemplateType = 'orb'): jsPDF 
 }
 
 /**
- * Direct PDF Download (Craft-CV Orb by default)
+ * Official Attached CV PDF Path
+ */
+export const ATTACHED_CV_PATH = '/assets/aistudio/KEFYALEW__ASSEFA_CV_3462e7ed.pdf';
+export const ATTACHED_CV_FILENAME = 'KEFYALEW__ASSEFA_CV.pdf';
+
+/**
+ * Direct PDF Download - downloads the attached official CV PDF directly
  */
 export async function downloadPdfResume(template: ResumeTemplateType = 'orb'): Promise<void> {
   try {
-    const doc = await createResumePdfDocAsync(template);
-    doc.save(`Kefyalew_Assefa_CV_CraftCV_Orb.pdf`);
+    const link = document.createElement('a');
+    link.href = ATTACHED_CV_PATH;
+    link.download = ATTACHED_CV_FILENAME;
+    link.target = '_blank';
+    document.body.appendChild(link);
+    link.click();
+    setTimeout(() => {
+      document.body.removeChild(link);
+    }, 200);
   } catch (err) {
-    console.error('Async PDF generation error, using fallback:', err);
-    try {
-      const doc = createResumePdfDoc(template);
-      doc.save(`Kefyalew_Assefa_CV_CraftCV_Orb.pdf`);
-    } catch {
-      window.open('/Kefyalew_Assefa_CV.pdf', '_blank');
-    }
+    console.error('PDF download error, fallback to direct open:', err);
+    window.open(ATTACHED_CV_PATH, '_blank');
   }
 }
 
 /**
- * Opens PDF in a new tab for preview/printing
+ * Opens the attached official PDF in a new tab for preview/printing
  */
 export async function openPdfInNewTab(template: ResumeTemplateType = 'orb'): Promise<void> {
-  try {
-    const doc = await createResumePdfDocAsync(template);
-    const blob = doc.output('blob');
-    const url = URL.createObjectURL(blob);
-    window.open(url, '_blank');
-  } catch {
-    window.open('/Kefyalew_Assefa_CV.pdf', '_blank');
-  }
+  window.open(ATTACHED_CV_PATH, '_blank');
 }
 
 /**
