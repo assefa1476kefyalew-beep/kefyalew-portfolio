@@ -139,7 +139,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 15 }}
           transition={{ duration: 0.2 }}
-          className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
+          className="relative w-full max-w-5xl max-h-[96vh] sm:max-h-[92vh] flex flex-col rounded-2xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden"
         >
           {/* Modal Header & Actions Bar */}
           <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-slate-900 shrink-0">
@@ -242,13 +242,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
           </div>
 
           {/* Authentic Craft-CV "Orb" Interactive In-App Document View */}
-          <div className="p-4 sm:p-8 overflow-y-auto font-sans text-slate-700 dark:text-slate-200 text-sm bg-slate-100/60 dark:bg-slate-950/80">
+          <div className="p-2 sm:p-6 md:p-8 overflow-y-auto overflow-x-hidden font-sans text-slate-700 dark:text-slate-200 text-sm bg-slate-100/60 dark:bg-slate-950/80 w-full max-w-full">
             
             {/* Paper Container (Styled to reflect A4 Craft-CV Orb design) */}
-            <div className="max-w-4xl mx-auto bg-white dark:bg-slate-900 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="max-w-4xl mx-auto w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
               
               {/* Two Column Grid: Left Sidebar (Craft-CV Orb) + Right Main Panel */}
-              <div className="grid grid-cols-1 md:grid-cols-12 min-h-[900px]">
+              <div className="grid grid-cols-1 md:grid-cols-12 min-h-0 md:min-h-[800px] w-full">
                 
                 {/* ======================================================== */}
                 {/* LEFT SIDEBAR: THE ORB PANEL (approx 33% width / 4 cols) */}

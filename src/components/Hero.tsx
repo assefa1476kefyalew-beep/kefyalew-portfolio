@@ -80,10 +80,10 @@ export const Hero: React.FC<HeroProps> = ({
   };
 
   return (
-    <section id="hero" className="relative min-h-screen pt-28 pb-16 flex items-center justify-center overflow-hidden">
+    <section id="hero" className="relative min-h-[100dvh] pt-24 sm:pt-28 lg:pt-20 pb-12 sm:pb-16 flex items-center justify-center overflow-hidden w-full max-w-full">
       {/* Background Decorative Elements */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-indigo-500/15 via-cyan-500/10 to-blue-600/10 rounded-full blur-3xl opacity-70 dark:opacity-50" />
+      <div className="absolute inset-0 pointer-events-none overflow-hidden max-w-full">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[600px] h-[90vw] max-h-[600px] bg-gradient-to-tr from-indigo-500/15 via-cyan-500/10 to-blue-600/10 rounded-full blur-3xl opacity-70 dark:opacity-50" />
         <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-blue-600/10 rounded-full blur-2xl" />
         <div className="absolute top-1/3 -right-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-2xl" />
 
@@ -351,7 +351,7 @@ export const Hero: React.FC<HeroProps> = ({
               <div className="absolute -inset-1.5 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-blue-600 opacity-60 blur-xl group-hover:opacity-80 transition duration-500 animate-pulse" />
 
               {/* Circular Profile Image Container */}
-              <div className="relative w-64 h-64 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full p-2 bg-gradient-to-b from-indigo-500 via-blue-600 to-cyan-400 shadow-2xl">
+              <div className="relative w-56 h-56 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full p-2 bg-gradient-to-b from-indigo-500 via-blue-600 to-cyan-400 shadow-2xl">
                 <div className="w-full h-full rounded-full overflow-hidden bg-slate-900 relative group/photo">
                   <img
                     src={profilePhoto || PERSONAL_INFO.profileImage}
@@ -399,16 +399,16 @@ export const Hero: React.FC<HeroProps> = ({
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className={`absolute -top-4 sm:-top-5 -right-2 sm:-right-4 p-2.5 sm:p-3 rounded-2xl shadow-xl border backdrop-blur-md flex items-center gap-2.5 sm:gap-3 z-20 ${
+                className={`absolute -top-3 sm:-top-5 right-0 sm:-right-4 p-2 sm:p-2.5 lg:p-3 rounded-2xl shadow-xl border backdrop-blur-md flex items-center gap-2 sm:gap-2.5 z-20 max-w-[calc(100vw-2.5rem)] ${
                   darkMode ? 'bg-slate-900/95 border-slate-700/80 text-white' : 'bg-white/95 border-slate-200 text-slate-800'
                 }`}
               >
-                <div className="p-2 sm:p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 dark:bg-cyan-500/10 dark:text-cyan-400 font-bold shrink-0">
-                  <Code2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="p-1.5 sm:p-2 lg:p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 dark:bg-cyan-500/10 dark:text-cyan-400 font-bold shrink-0">
+                  <Code2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5" />
                 </div>
                 <div>
-                  <div className="text-xs sm:text-sm font-bold font-mono">Full-Stack Developer</div>
-                  <div className="text-[10px] sm:text-xs text-indigo-500 dark:text-cyan-400 font-medium">Computer Scientist</div>
+                  <div className="text-[11px] sm:text-xs lg:text-sm font-bold font-mono">Full-Stack Developer</div>
+                  <div className="text-[9px] sm:text-[10px] lg:text-xs text-indigo-500 dark:text-cyan-400 font-medium">Computer Scientist</div>
                 </div>
               </motion.div>
 
@@ -417,16 +417,16 @@ export const Hero: React.FC<HeroProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className={`absolute -bottom-4 sm:-bottom-5 -left-2 sm:-left-4 p-2.5 sm:p-3 rounded-2xl shadow-xl border backdrop-blur-md flex items-center gap-2.5 sm:gap-3 z-20 ${
+                className={`absolute -bottom-3 sm:-bottom-5 left-0 sm:-left-4 p-2 sm:p-2.5 lg:p-3 rounded-2xl shadow-xl border backdrop-blur-md flex items-center gap-2 sm:gap-2.5 z-20 max-w-[calc(100vw-2.5rem)] ${
                   darkMode ? 'bg-slate-900/95 border-slate-700/80 text-white' : 'bg-white/95 border-slate-200 text-slate-800'
                 }`}
               >
-                <div className="p-2 sm:p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 font-bold shrink-0">
-                  <Award className="w-4 h-4 sm:w-5 sm:h-5" />
+                <div className="p-1.5 sm:p-2 lg:p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500 font-bold shrink-0">
+                  <Award className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5" />
                 </div>
                 <div>
-                  <div className="text-xs sm:text-sm font-bold font-mono">Bsc in CS</div>
-                  <div className="text-[10px] sm:text-xs text-emerald-500 font-semibold">Great Distinction</div>
+                  <div className="text-[11px] sm:text-xs lg:text-sm font-bold font-mono">Bsc in CS</div>
+                  <div className="text-[9px] sm:text-[10px] lg:text-xs text-emerald-500 font-semibold">Great Distinction</div>
                 </div>
               </motion.div>
             </motion.div>

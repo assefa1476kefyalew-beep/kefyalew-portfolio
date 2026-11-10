@@ -56,12 +56,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, da
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className={`relative w-full max-w-4xl rounded-3xl border shadow-2xl overflow-hidden z-10 ${
+          className={`relative w-full max-w-4xl max-h-[92vh] flex flex-col my-auto rounded-3xl border shadow-2xl overflow-hidden z-10 ${
             darkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}
         >
           {/* Header Bar */}
-          <div className="p-6 sm:p-8 pb-4 flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800">
+          <div className="p-4 sm:p-6 pb-3 sm:pb-4 flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
             <div>
               <span className="inline-block px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-500 mb-2">
                 {project.category}
@@ -83,10 +83,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, da
           </div>
 
           {/* Modal Navigation Tabs */}
-          <div className="px-6 sm:px-8 pt-4 flex gap-2 border-b border-slate-200 dark:border-slate-800">
+          <div className="px-4 sm:px-8 pt-3 sm:pt-4 flex gap-2 border-b border-slate-200 dark:border-slate-800 shrink-0 overflow-x-auto">
             <button
               onClick={() => setActiveTab('overview')}
-              className={`pb-3 text-xs font-bold font-mono border-b-2 transition-all ${
+              className={`pb-3 text-xs font-bold font-mono border-b-2 transition-all whitespace-nowrap ${
                 activeTab === 'overview'
                   ? 'border-indigo-600 text-indigo-600 dark:text-cyan-400'
                   : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
@@ -96,7 +96,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, da
             </button>
             <button
               onClick={() => setActiveTab('architecture')}
-              className={`pb-3 text-xs font-bold font-mono border-b-2 transition-all ${
+              className={`pb-3 text-xs font-bold font-mono border-b-2 transition-all whitespace-nowrap ${
                 activeTab === 'architecture'
                   ? 'border-indigo-600 text-indigo-600 dark:text-cyan-400'
                   : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
@@ -107,7 +107,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, da
             {project.demoType && (
               <button
                 onClick={() => setActiveTab('demo')}
-                className={`pb-3 text-xs font-bold font-mono border-b-2 transition-all flex items-center gap-1.5 ${
+                className={`pb-3 text-xs font-bold font-mono border-b-2 transition-all flex items-center gap-1.5 whitespace-nowrap ${
                   activeTab === 'demo'
                     ? 'border-indigo-600 text-indigo-600 dark:text-cyan-400'
                     : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-200'
@@ -120,7 +120,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, da
           </div>
 
           {/* Modal Body Content */}
-          <div className="p-6 sm:p-8 max-h-[65vh] overflow-y-auto space-y-6">
+          <div className="p-4 sm:p-8 flex-1 min-h-0 overflow-y-auto space-y-6">
             
             {activeTab === 'overview' && (
               <div className="space-y-6">

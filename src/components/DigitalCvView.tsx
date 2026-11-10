@@ -58,7 +58,7 @@ export const DigitalCvView: React.FC<DigitalCvViewProps> = ({
   };
 
   return (
-    <div className={`min-h-screen ${darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'} py-6 px-3 sm:px-6 transition-colors duration-300`}>
+    <div className={`min-h-screen w-full max-w-full overflow-x-hidden ${darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'} py-6 px-3 sm:px-6 transition-colors duration-300`}>
       {/* Top Floating Control Bar */}
       <div className="max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md p-3 sm:p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <button

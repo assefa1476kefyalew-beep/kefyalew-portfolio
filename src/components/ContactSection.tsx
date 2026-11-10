@@ -87,7 +87,7 @@ Sent via Portfolio: ${typeof window !== 'undefined' ? window.location.origin : '
   };
 
   return (
-    <section id="contact" className="py-20 relative">
+    <section id="contact" className="py-20 relative w-full max-w-full overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}

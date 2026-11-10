@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Terminal, Moon, Sun, Volume2, VolumeX, Menu, X, FileText, Code2, User, FolderGit2, Mail, GraduationCap } from 'lucide-react';
+import { Terminal, Moon, Sun, Volume2, VolumeX, Menu, X, FileText, Code2, User, FolderGit2, Mail, GraduationCap, ChevronRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { soundEffects } from '../utils/audio';
 
@@ -58,21 +58,36 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   const navItems = [
-    { id: 'about', label: 'About', icon: User },
-    { id: 'skills', label: 'Skills', icon: Code2 },
-    { id: 'projects', label: 'Projects', icon: FolderGit2 },
-    { id: 'visualizer', label: 'Algo Lab', icon: Terminal },
-    { id: 'experience', label: 'Journey', icon: GraduationCap },
-    { id: 'contact', label: 'Contact', icon: Mail },
+    { id: 'about', label: 'About', subtitle: 'Bio & Education', icon: User },
+    { id: 'skills', label: 'Skills', subtitle: 'Tech Stack', icon: Code2 },
+    { id: 'projects', label: 'Projects', subtitle: 'Work Catalog', icon: FolderGit2 },
+    { id: 'visualizer', label: 'Algo Lab', subtitle: 'Code Engine', icon: Terminal },
+    { id: 'experience', label: 'Journey', subtitle: 'Career Path', icon: GraduationCap },
+    { id: 'contact', label: 'Contact', subtitle: 'Get In Touch', icon: Mail },
   ];
 
-  const scrollTo = (id: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>, id: string) => {
+    e.preventDefault();
     soundEffects.playClick();
     setMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+
+    try {
+      window.history.pushState(null, '', `#${id}`);
+    } catch {
+      // Ignore if pushState fails in restricted sandbox
     }
+
+    setTimeout(() => {
+      const element = document.getElementById(id);
+      if (element) {
+        const navHeight = 80;
+        const top = element.getBoundingClientRect().top + window.pageYOffset - navHeight;
+        window.scrollTo({
+          top: Math.max(0, top),
+          behavior: 'smooth'
+        });
+      }
+    }, 80);
   };
 
   return (
@@ -88,9 +103,10 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 sm:h-20">
           {/* Logo / Brand Name */}
-          <button
-            onClick={() => scrollTo('hero')}
-            className="flex items-center gap-3 group text-left focus:outline-none"
+          <a
+            href="#hero"
+            onClick={(e) => handleNavClick(e, 'hero')}
+            className="flex items-center gap-3 group text-left focus:outline-none cursor-pointer"
           >
             <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-blue-500 to-cyan-400 p-[2px] shadow-md group-hover:scale-105 transition-transform duration-200 overflow-hidden">
               <img
@@ -108,7 +124,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 Bsc. CS Graduate
               </span>
             </div>
-          </button>
+          </a>
 
           {/* Desktop Nav Items */}
           <nav className="hidden md:flex items-center gap-1 bg-slate-100/70 dark:bg-slate-900/60 p-1.5 rounded-full border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-sm">
@@ -116,12 +132,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               const Icon = item.icon;
               const isActive = activeSection === item.id;
               return (
-                <button
+                <a
                   key={item.id}
-                  onClick={() => scrollTo(item.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 ${
+                  href={`#${item.id}`}
+                  onClick={(e) => handleNavClick(e, item.id)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 cursor-pointer ${
                     isActive
-                      ? 'bg-indigo-600 text-white shadow-sm'
+                      ? 'bg-indigo-600 text-white shadow-sm font-semibold'
                       : darkMode
                       ? 'text-slate-300 hover:text-white hover:bg-slate-800/60'
                       : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
@@ -129,7 +146,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{item.label}</span>
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -150,17 +167,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="px-1 py-0.5 rounded bg-slate-800 text-[10px] text-slate-400">Ctrl+K</span>
             </button>
 
-            {/* Resume Button */}
-            <button
-              onClick={() => {
+            {/* Resume Link */}
+            <a
+              href="#resume"
+              onClick={(e) => {
+                e.preventDefault();
                 soundEffects.playClick();
                 onOpenResume();
               }}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 transition-all hover:scale-105"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 transition-all hover:scale-105 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5" />
               <span>Resume</span>
-            </button>
+            </a>
 
             {/* Sound Toggle */}
             <button
@@ -230,53 +249,104 @@ export const Navbar: React.FC<NavbarProps> = ({
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className={`md:hidden border-b ${
-              darkMode ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-200'
-            } px-4 py-4 space-y-3`}
+            className={`md:hidden border-b shadow-xl ${
+              darkMode ? 'bg-slate-950/95 border-slate-800 text-white backdrop-blur-xl' : 'bg-white/95 border-slate-200 text-slate-900 backdrop-blur-xl'
+            } px-4 py-4 space-y-2 max-h-[calc(100dvh-4.5rem)] overflow-y-auto`}
           >
-            <div className="grid grid-cols-2 gap-2">
+            {/* Nav Links: Two Columns */}
+            <nav className="grid grid-cols-2 gap-2" aria-label="Mobile Navigation">
               {navItems.map((item) => {
                 const Icon = item.icon;
+                const isActive = activeSection === item.id;
                 return (
-                  <button
+                  <a
                     key={item.id}
-                    onClick={() => scrollTo(item.id)}
-                    className={`flex items-center gap-2 p-2.5 rounded-lg text-sm font-medium transition-colors ${
-                      activeSection === item.id
-                        ? 'bg-indigo-600 text-white'
+                    href={`#${item.id}`}
+                    onClick={(e) => handleNavClick(e, item.id)}
+                    className={`flex items-center justify-between p-2.5 sm:p-3 rounded-xl text-sm font-medium transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-indigo-600 text-white shadow-sm font-semibold'
                         : darkMode
-                        ? 'bg-slate-900 text-slate-300 hover:bg-slate-800'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                        ? 'bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-800'
+                        : 'bg-slate-100 text-slate-700 hover:text-slate-900 hover:bg-slate-200 border border-slate-200'
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
-                    <span>{item.label}</span>
-                  </button>
+                    <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : darkMode ? 'text-cyan-400' : 'text-indigo-600'}`} />
+                      <span className="truncate text-xs sm:text-sm">{item.label}</span>
+                    </div>
+
+                    {isActive && (
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-sm shrink-0" title="Active Section" />
+                    )}
+                  </a>
                 );
               })}
-            </div>
 
-            <div className="pt-2 border-t border-slate-800/30 flex items-center justify-between gap-2">
-              <button
-                onClick={() => {
+              {/* View Resume Link - Spanning 2 Columns */}
+              <a
+                href="#resume"
+                onClick={(e) => {
+                  e.preventDefault();
+                  soundEffects.playClick();
                   setMobileMenuOpen(false);
                   onOpenResume();
                 }}
-                className="flex-1 flex items-center justify-center gap-2 py-2 rounded-lg bg-indigo-600 text-white text-xs font-semibold"
-              >
-                <FileText className="w-4 h-4" />
-                View Resume
-              </button>
-              <button
-                onClick={() => {
-                  setAudioEnabled(!audioEnabled);
-                  soundEffects.setEnabled(!audioEnabled);
-                }}
-                className={`p-2 rounded-lg text-xs ${
-                  audioEnabled ? 'bg-cyan-500/10 text-cyan-500' : 'bg-slate-800 text-slate-400'
+                className={`col-span-2 flex items-center justify-between p-3 rounded-xl text-sm font-medium transition-all cursor-pointer mt-1 ${
+                  darkMode
+                    ? 'bg-gradient-to-r from-indigo-950/80 to-slate-900 border border-indigo-500/30 text-indigo-300 hover:border-indigo-400'
+                    : 'bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-200 text-indigo-700 hover:border-indigo-300'
                 }`}
               >
-                {audioEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                <div className="flex items-center gap-2.5">
+                  <div className={`p-1.5 rounded-lg ${
+                    darkMode ? 'bg-indigo-500/20 text-indigo-400' : 'bg-indigo-100 text-indigo-600'
+                  }`}>
+                    <FileText className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="font-bold text-xs sm:text-sm block leading-tight">View Resume</span>
+                    <span className="text-[10px] font-mono text-slate-400 block">PDF & Full Credentials</span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold ${
+                    darkMode ? 'bg-indigo-500/20 text-indigo-300' : 'bg-indigo-100 text-indigo-600'
+                  }`}>
+                    CV
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-indigo-400" />
+                </div>
+              </a>
+            </nav>
+
+            <div className="pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-2">
+              <span className="text-xs font-mono text-slate-400">Audio Feedback:</span>
+              <button
+                onClick={() => {
+                  const next = !audioEnabled;
+                  setAudioEnabled(next);
+                  soundEffects.setEnabled(next);
+                  soundEffects.playToggle();
+                }}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono transition-colors ${
+                  audioEnabled
+                    ? 'bg-cyan-500/10 text-cyan-500 border border-cyan-500/20'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                }`}
+              >
+                {audioEnabled ? (
+                  <>
+                    <Volume2 className="w-3.5 h-3.5" />
+                    <span>Sound ON</span>
+                  </>
+                ) : (
+                  <>
+                    <VolumeX className="w-3.5 h-3.5" />
+                    <span>Muted</span>
+                  </>
+                )}
               </button>
             </div>
           </motion.div>

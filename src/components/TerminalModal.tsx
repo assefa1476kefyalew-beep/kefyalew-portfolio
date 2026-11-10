@@ -234,7 +234,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -250,7 +250,7 @@ export const TerminalModal: React.FC<TerminalModalProps> = ({
           initial={{ opacity: 0, scale: 0.9, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.9, y: 20 }}
-          className="relative w-full max-w-3xl h-[520px] rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl overflow-hidden flex flex-col z-10 text-white font-mono"
+          className="relative w-full max-w-3xl h-[520px] max-h-[88vh] rounded-2xl bg-slate-950 border border-slate-800 shadow-2xl overflow-hidden flex flex-col z-10 text-white font-mono"
         >
           {/* Top Window Bar */}
           <div className="px-4 py-3 bg-slate-900 border-b border-slate-800 flex items-center justify-between">

@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({ darkMode, profilePhoto, onOpenTe
   };
 
   return (
-    <footer className={`py-12 border-t ${
+    <footer className={`py-12 border-t w-full max-w-full overflow-hidden ${
       darkMode ? 'bg-slate-950 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'
     }`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

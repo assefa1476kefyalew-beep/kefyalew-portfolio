@@ -104,7 +104,7 @@ export default function App() {
   }
 
   return (
-    <div className={darkMode ? 'dark bg-slate-950 text-slate-100 min-h-screen' : 'bg-slate-50 text-slate-900 min-h-screen'}>
+    <div className={`${darkMode ? 'dark bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'} min-h-screen w-full max-w-full overflow-x-hidden flex flex-col justify-between`}>
       {/* Navigation Header */}
       <Navbar
         darkMode={darkMode}
@@ -118,7 +118,7 @@ export default function App() {
       />
 
       {/* Main Sections */}
-      <main className="overflow-x-hidden">
+      <main className="overflow-x-hidden w-full max-w-full flex-1">
         <Hero
           darkMode={darkMode}
           profilePhoto={profilePhoto}
