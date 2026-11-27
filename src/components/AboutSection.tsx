@@ -25,7 +25,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ darkMode }) => {
     },
     {
       title: "Cybersecurity & System Defense",
-      description: "Certified by CISCO, Google, and NYU in real-time cyber threat detection, network automation, and system administration security.",
+      description: "Certified by CISCO and Google in cyber threat detection, network automation, and system administration security.",
       icon: Shield,
       color: "text-emerald-400"
     }

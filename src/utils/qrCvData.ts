@@ -24,7 +24,7 @@ export function generateVCardData(): string {
     `🎓 EDUCATION: ${EDUCATION[0].degree} in ${EDUCATION[0].field} from ${EDUCATION[0].institution} (${EDUCATION[0].period}) - GPA: ${EDUCATION[0].gpa} (Great Distinction)`,
     `💼 EXPERIENCE: Software Developer at InnovaTech Solutions (21/05/2025-26/11/2025), Ethiotelecom (NID Specialist, 07.2024-03.2025) & Cooperative Bank of Oromia (Internship, 03.2024-06.2024)`,
     `💻 HARD SKILLS: React, JavaScript, PHP, C#, C++, Java, Python, Node.js, Routing, Switching, MySQL, Oracle DB`,
-    `📜 CERTS: Cisco Network Security, Google Cyber Security, NYU Threat Mitigation, Meta Backend Dev`,
+    `📜 CERTS: Cisco Network Security, Google Cyber Security, Cyber Threat Mitigation, Meta Backend Dev`,
     `🔗 GitHub: ${PERSONAL_INFO.github}`,
     `🔗 LinkedIn: ${PERSONAL_INFO.linkedin}`
   ].join('\\n\\n');
@@ -81,7 +81,7 @@ export function generateTextCvSummary(): string {
     `[VERIFIED CERTIFICATIONS]`,
     `• Cisco Network Security & Automation`,
     `• Google Cybersecurity Foundation`,
-    `• NYU Cyber Threat Detection & Mitigation`,
+    `• Real-Time Cyber Threat Detection & Mitigation`,
     `• Meta Back-End Development`
   ].join('\n');
 }

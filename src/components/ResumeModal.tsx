@@ -105,14 +105,14 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
     }, 500);
   };
 
-  // Featured projects for the Craft-CV Orb template
+  // Featured projects for the interactive resume preview
   const featuredProjects = Array.from(
     new Map(
       [
         PROJECTS.find(p => p.id === 'hu-student-clearance') || PROJECTS[0],
+        PROJECTS.find(p => p.id === 'yene-tena-clinic') || PROJECTS[1],
+        PROJECTS.find(p => p.id === 'amakc-reporting') || PROJECTS[2],
         PROJECTS.find(p => p.id === 'human-disease-detection') || PROJECTS[4],
-        PROJECTS.find(p => p.id === 'telecom-portal') || PROJECTS[1],
-        PROJECTS.find(p => p.id === 'cyber-scanner') || PROJECTS[3] || PROJECTS[2],
       ]
         .filter((p): p is typeof PROJECTS[number] => Boolean(p))
         .map(p => [p.id, p])
@@ -151,22 +151,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                   <FileText className="w-4 h-4" />
                 </div>
                 <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                  Curriculum Vitae — Craft-CV "Orb" Template
+                  Curriculum Vitae
                 </h2>
-                <a
-                  href="https://craft-cv.com/generator/?cvid=3291496&l=en#orb"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/10 hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 border border-sky-500/30 text-[10px] font-mono font-bold transition-colors"
-                  title="View original Craft-CV Orb reference"
-                >
-                  <span>Template: Craft-CV Orb</span>
-                  <ExternalLink className="w-2.5 h-2.5" />
-                </a>
               </div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                Universal, neat & modern 2-page tech layout with circular avatar orb and 5-dot rating indicators
-              </p>
             </div>
 
             {/* Action Buttons */}
@@ -259,15 +246,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 <span>Interactive HTML View</span>
               </button>
             </div>
-
-            <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-[11px]">
-              <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                Attached Official File Verified
-              </span>
-              <span>•</span>
-              <span className="font-mono">KEFYALEW__ASSEFA_CV_3462e7ed.pdf</span>
-            </div>
           </div>
 
           {/* Conditional View: PDF Document Embed vs Interactive View */}
@@ -277,7 +255,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 <div className="px-4 py-2.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-300 shrink-0">
                   <span className="flex items-center gap-2 text-cyan-400 font-bold truncate">
                     <FileText className="w-4 h-4 shrink-0 text-sky-400" />
-                    <span>KEFYALEW__ASSEFA_CV_3462e7ed.pdf</span>
+                    <span>Kefyalew Assefa — Curriculum Vitae</span>
                   </span>
                   <div className="flex items-center gap-2 shrink-0">
                     <button
@@ -509,9 +487,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                     </div>
                   )}
 
-                  <div className="pt-2 text-[9px] font-mono text-slate-400 text-center">
-                    Craft-CV • Orb Template Specification
-                  </div>
                 </div>
 
                 {/* ======================================================== */}
@@ -740,10 +715,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                     </div>
                   </div>
 
-                  {/* 6. Professional Recruitment Declaration (Craft-CV GDPR Clause) */}
+                  {/* 6. Professional Recruitment Declaration */}
                   <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 space-y-1">
                     <div className="font-bold font-mono text-slate-700 dark:text-slate-300 text-[10px] uppercase">
-                      Legal & Recruitment Consent (Craft-CV Standard)
+                      Legal & Recruitment Consent
                     </div>
                     <p>
                       I hereby authorize the processing of my personal data for recruitment and professional evaluation purposes in accordance with global data protection regulations. All statements in this CV are authentic and verifiable.
@@ -753,7 +728,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                   {/* Footer Bar */}
                   <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 font-mono">
                     <span>{PERSONAL_INFO.name} — Curriculum Vitae</span>
-                    <span>Craft-CV "Orb" Flagship Layout</span>
+                    <span>Official Resume</span>
                   </div>
 
                 </div>
@@ -766,7 +741,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
           <div className="p-3 sm:p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-500 dark:text-slate-400">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span>Official Attached File: KEFYALEW__ASSEFA_CV_3462e7ed.pdf</span>
+              <span>{PERSONAL_INFO.name} — Official Curriculum Vitae</span>
             </div>
 
             <div className="flex items-center gap-2">

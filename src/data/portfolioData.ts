@@ -30,7 +30,7 @@ export const PERSONAL_INFO = {
   stats: [
     { label: "Degree", value: "Bsc in CS", highlight: "GPA: 3.78 (Great Distinction)" },
     { label: "Experience", value: "InnovaTech Solution, Ethiotelecom & COOP", highlight: "Full-Stack & Systems" },
-    { label: "Certificates", value: "6 Certified", highlight: "CISCO, Google, Meta, NYU" },
+    { label: "Certificates", value: "6 Certified", highlight: "CISCO, Google, Meta" },
     { label: "Specialization", value: "Full-Stack Dev't & Networking", highlight: "DBs & Security" }
   ],
   typingRoles: [
@@ -46,23 +46,23 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     name: "Web & Frontend Development",
     iconName: "Layout",
     skills: [
-      { name: "React", level: 92, experience: "3+ yrs", featured: true },
-      { name: "JavaScript / TypeScript", level: 94, experience: "3+ yrs", featured: true },
-      { name: "HTML5 & CSS3", level: 96, experience: "4 yrs", featured: true },
-      { name: "Angular", level: 85, experience: "2 yrs", featured: true },
-      { name: "Bootstrap & Tailwind CSS", level: 92, experience: "3 yrs" },
-      { name: "jQuery", level: 88, experience: "3 yrs" }
+      { name: "React", level: 92, experience: "1+ yrs", featured: true },
+      { name: "JavaScript / TypeScript", level: 94, experience: "1+ yrs", featured: true },
+      { name: "HTML5 & CSS3", level: 96, experience: "1+ yrs", featured: true },
+      { name: "Angular", level: 85, experience: "1+ yrs", featured: true },
+      { name: "Bootstrap & Tailwind CSS", level: 92, experience: "1+ yrs" },
+      { name: "jQuery", level: 88, experience: "1+ yrs" }
     ]
   },
   {
     name: "Backend & Programming Languages",
     iconName: "Code2",
     skills: [
-      { name: "Node.js", level: 90, experience: "3+ yrs", featured: true },
-      { name: "Python", level: 90, experience: "3+ yrs", featured: true },
-      { name: "Java", level: 88, experience: "3 yrs", featured: true },
-      { name: "C++ & C#", level: 86, experience: "3 yrs", featured: true },
-      { name: "PHP", level: 85, experience: "2+ yrs" }
+      { name: "Node.js", level: 90, experience: "1+ yrs", featured: true },
+      { name: "Python", level: 90, experience: "1+ yrs", featured: true },
+      { name: "Java", level: 88, experience: "1+ yrs", featured: true },
+      { name: "C++ & C#", level: 86, experience: "1+ yrs", featured: true },
+      { name: "PHP", level: 85, experience: "1+ yrs" }
     ]
   },
   {
@@ -73,15 +73,15 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Network Installation & Config", level: 94, experience: "Enterprise", featured: true },
       { name: "System & Network Security", level: 90, experience: "Certified (CISCO)", featured: true },
       { name: "Network Automation", level: 86, experience: "CISCO Coursera", featured: true },
-      { name: "Linux / Server Management", level: 88, experience: "3 yrs" }
+      { name: "Linux / Server Management", level: 88, experience: "1+ yrs" }
     ]
   },
   {
     name: "Database Management & Security",
     iconName: "BrainCircuit",
     skills: [
-      { name: "MySQL", level: 92, experience: "3+ yrs", featured: true },
-      { name: "Oracle Database", level: 88, experience: "2+ yrs", featured: true },
+      { name: "MySQL", level: 92, experience: "1+ yrs", featured: true },
+      { name: "Oracle Database", level: 88, experience: "1+ yrs", featured: true },
       { name: "Database Security & Access", level: 90, experience: "Certified", featured: true },
       { name: "Data Integrity & Validation", level: 94, experience: "Ethiotelecom (NID)" }
     ]
@@ -121,27 +121,48 @@ export const PROJECTS: Project[] = [
     ]
   },
   {
-    id: "telecom-portal",
-    title: "Customer Identity & Subscription Management System",
-    shortDescription: "Enterprise web application for subscriber registration, identity validation, and automated records synchronization with central telecommunications databases.",
-    fullDescription: "Designed and built an enterprise-grade customer management system inspired by Ethiotelecom NID operations. Features automated data validation, approval/rejection workflows, fast search indexing, and real-time audit logging for millions of customer records.",
+    id: "yene-tena-clinic",
+    title: "የኔ ጤና (YeneTena) Clinic — Healthcare & Telehealth Portal",
+    shortDescription: "Modern full-stack clinical management, secure appointment booking, encrypted telehealth consultations, payment portal, and patient metrics platform.",
+    fullDescription: "Designed and engineered the የኔ ጤና (YeneTena) Clinic web platform for modern clinical management and patient care. Features secure appointment scheduling, encrypted telehealth video consultations, an integrated payment portal, electronic patient metrics tracking, and role-based healthcare provider workflows.",
     category: "Full-Stack",
-    tags: ["React", "Node.js", "MySQL", "JavaScript", "Express", "Tailwind CSS"],
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000",
+    tags: ["React", "TypeScript", "Node.js", "Tailwind CSS", "Telehealth", "Payments"],
+    image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1000",
     githubUrl: "https://github.com/Kefyalew-08",
-    liveUrl: "https://github.com/Kefyalew-08",
+    liveUrl: "https://yenetenaclinic.vercel.app/",
     featured: true,
     highlights: [
-      "Engineered secure customer verification and NID data ingestion pipeline",
-      "Integrated relational MySQL schema with indexing for fast sub-50ms record queries",
-      "Built responsive management dashboard with role-based access control (RBAC)"
+      "Built secure patient appointment booking and clinical scheduling workflows",
+      "Integrated encrypted telehealth consultation and digital payment portal modules",
+      "Engineered real-time patient metrics dashboard with responsive multi-device UI"
     ],
     architecture: [
-      "Frontend: React + Tailwind CSS + Vite",
-      "Backend: Node.js & Express REST API",
-      "Database: MySQL Relational Storage"
+      "Frontend: React, TypeScript & Tailwind CSS responsive clinical portal",
+      "Backend: Secure RESTful API services for appointments, telehealth & billing",
+      "Security: Encrypted consultation channels & role-based patient data access"
+    ]
+  },
+  {
+    id: "amakc-reporting",
+    title: "AMAKC — Addis MESOB Operational Reporting System",
+    shortDescription: "Full-stack operational shift reporting, service catalog, automated alerts, and consolidated analytics platform for Addis MESOB Akaki Kality Center.",
+    fullDescription: "Engineered a full-stack operational reporting and analytics platform for Modern Ethiopian Services for Organized Benefits (MESOB) — Addis MESOB Akaki Kality Center. Supports structured Day (2:30 LT – 11:30 LT) and Night (11:30 LT – 1:30 LT) shift reporting, service catalog tracking, automated operational alerts, and consolidated performance analytics.",
+    category: "Full-Stack",
+    tags: ["React", "TypeScript", "Node.js", "Tailwind CSS", "Analytics", "Shift Reporting"],
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000",
+    githubUrl: "https://github.com/Kefyalew-08",
+    liveUrl: "https://amakcrs.vercel.app",
+    featured: true,
+    highlights: [
+      "Engineered structured Day and Night shift operational reporting workflows",
+      "Built centralized service catalog tracking and automated operational alerts",
+      "Implemented consolidated analytics dashboards for real-time center metrics"
     ],
-    demoType: "analytics"
+    architecture: [
+      "Frontend: React, TypeScript, Vite & Tailwind CSS dashboard",
+      "Backend: Operational reporting APIs and automated alert triggers",
+      "Analytics: Consolidated Day & Night shift metrics aggregation"
+    ]
   },
   {
     id: "bank-network-monitor",
@@ -164,28 +185,6 @@ export const PROJECTS: Project[] = [
       "Network Engine: Graph routing Dijkstra / shortest-path simulator"
     ],
     demoType: "graph"
-  },
-  {
-    id: "cyber-scanner",
-    title: "CyberShield - Threat Detection & Vulnerability Scanner",
-    shortDescription: "Cybersecurity utility applying threat mitigation rules, network port auditing, and OWASP database vulnerability checks.",
-    fullDescription: "Developed using knowledge from CISCO Network Security, Google Cybersecurity, and NYU Real-Time Cyber Threat Detection certifications. Analyzes network configurations, audits database queries for SQL injection, and generates remediation reports.",
-    category: "AI & ML",
-    tags: ["Python", "JavaScript", "Security", "Node.js", "MySQL", "React"],
-    image: "https://images.unsplash.com/photo-1618401471353-b98aedd04e11?auto=format&fit=crop&q=80&w=1000",
-    githubUrl: "https://github.com/Kefyalew-08",
-    liveUrl: "https://github.com/Kefyalew-08",
-    featured: true,
-    highlights: [
-      "Automated security rules scanning for SQL injection and cross-site scripting vulnerabilities",
-      "Generated instant compliance and threat mitigation scorecards",
-      "Integrated secure password hashing and encryption protocols"
-    ],
-    architecture: [
-      "Engine: Python / Node.js security analysis routines",
-      "UI: React + Tailwind CSS dashboard"
-    ],
-    demoType: "code-scanner"
   },
   {
     id: "human-disease-detection",
@@ -347,7 +346,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     issuer: "New York University on Coursera",
     date: "Certified",
     description: "Intrusion detection systems, threat analysis, real-time cyber mitigation.",
-    badge: "NYU Cyber"
+    badge: "Cyber Defense"
   }
 ];
 
