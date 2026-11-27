@@ -46,44 +46,44 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     name: "Web & Frontend Development",
     iconName: "Layout",
     skills: [
-      { name: "React", level: 92, experience: "1+ yrs", featured: true },
-      { name: "JavaScript / TypeScript", level: 94, experience: "1+ yrs", featured: true },
-      { name: "HTML5 & CSS3", level: 96, experience: "1+ yrs", featured: true },
-      { name: "Angular", level: 85, experience: "1+ yrs", featured: true },
-      { name: "Bootstrap & Tailwind CSS", level: 92, experience: "1+ yrs" },
-      { name: "jQuery", level: 88, experience: "1+ yrs" }
+      { name: "React", level: 84, experience: "1+ yrs", featured: true },
+      { name: "JavaScript / TypeScript", level: 85, experience: "1+ yrs", featured: true },
+      { name: "HTML5 & CSS3", level: 83, experience: "1+ yrs", featured: true },
+      { name: "Angular", level: 74, experience: "1+ yrs", featured: true },
+      { name: "Bootstrap & Tailwind CSS", level: 81, experience: "1+ yrs" },
+      { name: "jQuery", level: 76, experience: "1+ yrs" }
     ]
   },
   {
     name: "Backend & Programming Languages",
     iconName: "Code2",
     skills: [
-      { name: "Node.js", level: 90, experience: "1+ yrs", featured: true },
-      { name: "Python", level: 90, experience: "1+ yrs", featured: true },
-      { name: "Java", level: 88, experience: "1+ yrs", featured: true },
-      { name: "C++ & C#", level: 86, experience: "1+ yrs", featured: true },
-      { name: "PHP", level: 85, experience: "1+ yrs" }
+      { name: "Node.js", level: 82, experience: "1+ yrs", featured: true },
+      { name: "Python", level: 80, experience: "1+ yrs", featured: true },
+      { name: "Java", level: 78, experience: "1+ yrs", featured: true },
+      { name: "C++ & C#", level: 75, experience: "1+ yrs", featured: true },
+      { name: "PHP", level: 72, experience: "1+ yrs" }
     ]
   },
   {
     name: "Networking & System Administration",
     iconName: "Server",
     skills: [
-      { name: "Routing & Switching", level: 92, experience: "Hands-on (COOP)", featured: true },
-      { name: "Network Installation & Config", level: 94, experience: "Enterprise", featured: true },
-      { name: "System & Network Security", level: 90, experience: "Certified (CISCO)", featured: true },
-      { name: "Network Automation", level: 86, experience: "CISCO Coursera", featured: true },
-      { name: "Linux / Server Management", level: 88, experience: "1+ yrs" }
+      { name: "Routing & Switching", level: 79, experience: "Hands-on (COOP)", featured: true },
+      { name: "Network Installation & Config", level: 85, experience: "Enterprise", featured: true },
+      { name: "System & Network Security", level: 77, experience: "Certified (CISCO)", featured: true },
+      { name: "Network Automation", level: 71, experience: "CISCO Coursera", featured: true },
+      { name: "Linux / Server Management", level: 73, experience: "1+ yrs" }
     ]
   },
   {
     name: "Database Management & Security",
     iconName: "BrainCircuit",
     skills: [
-      { name: "MySQL", level: 92, experience: "1+ yrs", featured: true },
-      { name: "Oracle Database", level: 88, experience: "1+ yrs", featured: true },
-      { name: "Database Security & Access", level: 90, experience: "Certified", featured: true },
-      { name: "Data Integrity & Validation", level: 94, experience: "Ethiotelecom (NID)" }
+      { name: "MySQL", level: 81, experience: "1+ yrs", featured: true },
+      { name: "Oracle Database", level: 70, experience: "1+ yrs", featured: true },
+      { name: "Database Security & Access", level: 74, experience: "Certified", featured: true },
+      { name: "Data Integrity & Validation", level: 84, experience: "Ethiotelecom (NID)" }
     ]
   }
 ];
@@ -237,13 +237,13 @@ export const EDUCATION: EducationItem[] = [
     period: "10/2020 – 07/2024",
     gpa: "3.78",
     coursework: [
-      "Programming (C++, Java, Python)",
+      "Programming (C++, Java, Python, C#)",
       "Data Structures & Algorithms",
       "Database Systems (MySQL, Oracle)",
       "Computer Networks & Protocols",
       "Software Engineering & System Design",
       "System & Network Administration",
-      "Web Technologies (HTML5, CSS3, JS, PHP)",
+      "Web Technologies (HTML5, CSS3, PHP, Node.js, React, Angular, Bootstrap)",
       "Information & Network Security"
     ],
     achievements: [
