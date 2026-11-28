@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { 
   Terminal, 
   ArrowRight, 
@@ -210,20 +210,22 @@ export const Hero: React.FC<HeroProps> = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="h-8 flex items-center justify-center lg:justify-start"
+              className="h-8 flex items-center justify-center lg:justify-start overflow-hidden"
             >
               <div className="text-base sm:text-lg font-mono font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                 <span className="text-cyan-500">&gt;</span>
-                <motion.span
-                  key={roleIndex}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="text-indigo-600 dark:text-cyan-300"
-                >
-                  {PERSONAL_INFO.typingRoles[roleIndex]}
-                </motion.span>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={roleIndex}
+                    initial={{ opacity: 0, y: 12, filter: 'blur(4px)' }}
+                    animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                    exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }}
+                    transition={{ duration: 0.35, ease: 'easeOut' }}
+                    className="text-indigo-600 dark:text-cyan-300 inline-block"
+                  >
+                    {PERSONAL_INFO.typingRoles[roleIndex]}
+                  </motion.span>
+                </AnimatePresence>
                 <span className="animate-pulse text-indigo-500">|</span>
               </div>
             </motion.div>
@@ -247,24 +249,28 @@ export const Hero: React.FC<HeroProps> = ({
               transition={{ duration: 0.5, delay: 0.3 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2"
             >
-              <button
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={scrollToProjects}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 flex items-center gap-2 hover:scale-[1.02] transition-all"
+                className="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-semibold text-sm shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <span>View Featured Projects</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </motion.button>
 
-              <button
+              <motion.button
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => {
                   soundEffects.playTerminalBeep();
                   onOpenTerminal();
                 }}
-                className="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 font-mono text-sm border border-slate-700/80 shadow-md flex items-center gap-2 hover:scale-[1.02] transition-all"
+                className="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 font-mono text-sm border border-slate-700/80 shadow-md flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Terminal className="w-4 h-4 text-emerald-400" />
                 <span>Interactive CLI</span>
-              </button>
+              </motion.button>
 
               {/* Download CV (Craft-CV Orb) & Preview */}
               <div className="inline-flex rounded-xl shadow-sm">
@@ -397,8 +403,12 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Floating Badge 1: Top-Right of Photo: Full-Stack Developer */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
+                animate={{ opacity: 1, y: [0, -6, 0] }}
+                transition={{
+                  opacity: { delay: 0.4, duration: 0.5 },
+                  y: { delay: 0.4, duration: 4, repeat: Infinity, ease: 'easeInOut' }
+                }}
+                whileHover={{ scale: 1.05 }}
                 className={`absolute -top-3 sm:-top-5 right-0 sm:-right-4 p-2 sm:p-2.5 lg:p-3 rounded-2xl shadow-xl border backdrop-blur-md flex items-center gap-2 sm:gap-2.5 z-20 max-w-[calc(100vw-2.5rem)] ${
                   darkMode ? 'bg-slate-900/95 border-slate-700/80 text-white' : 'bg-white/95 border-slate-200 text-slate-800'
                 }`}
@@ -415,8 +425,12 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Floating Badge 2: Downside of Photo: Bsc in CS / Great Distinction */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
+                animate={{ opacity: 1, y: [0, 6, 0] }}
+                transition={{
+                  opacity: { delay: 0.5, duration: 0.5 },
+                  y: { delay: 0.5, duration: 4.5, repeat: Infinity, ease: 'easeInOut' }
+                }}
+                whileHover={{ scale: 1.05 }}
                 className={`absolute -bottom-3 sm:-bottom-5 left-0 sm:-left-4 p-2 sm:p-2.5 lg:p-3 rounded-2xl shadow-xl border backdrop-blur-md flex items-center gap-2 sm:gap-2.5 z-20 max-w-[calc(100vw-2.5rem)] ${
                   darkMode ? 'bg-slate-900/95 border-slate-700/80 text-white' : 'bg-white/95 border-slate-200 text-slate-800'
                 }`}
@@ -461,12 +475,16 @@ export const Hero: React.FC<HeroProps> = ({
               className="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full mt-10"
             >
               {PERSONAL_INFO.stats.map((stat, idx) => (
-                <div
+                <motion.div
                   key={idx}
-                  className={`p-3 rounded-xl border text-center flex flex-col justify-center transition-all ${
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 + idx * 0.08 }}
+                  whileHover={{ y: -4, scale: 1.02 }}
+                  className={`p-3 rounded-xl border text-center flex flex-col justify-center transition-colors ${
                     darkMode
-                      ? 'bg-slate-900/50 border-slate-800/80 hover:border-slate-700'
-                      : 'bg-white border-slate-200 shadow-sm hover:border-slate-300'
+                      ? 'bg-slate-900/50 border-slate-800/80 hover:border-indigo-500/50 hover:shadow-lg hover:shadow-indigo-500/10'
+                      : 'bg-white border-slate-200 shadow-sm hover:border-indigo-300 hover:shadow-md'
                   }`}
                 >
                   <div className={`font-bold font-mono text-indigo-600 dark:text-cyan-400 leading-tight mb-1 ${
@@ -477,7 +495,7 @@ export const Hero: React.FC<HeroProps> = ({
                   <div className={`text-xs font-medium ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
                     {stat.label}
                   </div>
-                </div>
+                </motion.div>
               ))}
             </motion.div>
 

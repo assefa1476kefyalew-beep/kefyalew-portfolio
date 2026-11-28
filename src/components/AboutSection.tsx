@@ -36,7 +36,13 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ darkMode }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto space-y-3 mb-16"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
             <GraduationCap className="w-3.5 h-3.5" />
             <span>Academic Background & Profile</span>
@@ -47,13 +53,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ darkMode }) => {
           <p className={`text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
             Dedicated Computer Science graduate from Hawassa University with a passion for software development, networking, and innovative problem solving.
           </p>
-        </div>
+        </motion.div>
 
         {/* Education & Academic Card */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
           
           {/* Main Degree Spotlight Card */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7"
+          >
             <div
               className={`p-6 sm:p-8 rounded-2xl border transition-all ${
                 darkMode
@@ -130,23 +142,32 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ darkMode }) => {
               </div>
 
             </div>
-          </div>
+          </motion.div>
 
           {/* Core CS Philosophy Cards */}
           <div className="lg:col-span-5 space-y-4">
-            <h3 className={`text-xl font-bold tracking-tight mb-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}>
+            <motion.h3
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className={`text-xl font-bold tracking-tight mb-2 ${darkMode ? 'text-white' : 'text-slate-900'}`}
+            >
               Areas of Specialization
-            </h3>
+            </motion.h3>
             {philosophyPoints.map((point, idx) => {
               const Icon = point.icon;
               return (
                 <motion.div
                   key={idx}
-                  whileHover={{ x: 4 }}
-                  className={`p-5 rounded-2xl border transition-all ${
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.1 }}
+                  whileHover={{ x: 6, scale: 1.01 }}
+                  className={`p-5 rounded-2xl border transition-colors ${
                     darkMode
-                      ? 'bg-slate-900/60 border-slate-800/80 hover:border-slate-700'
-                      : 'bg-white border-slate-200 shadow-sm hover:border-slate-300'
+                      ? 'bg-slate-900/60 border-slate-800/80 hover:border-indigo-500/40 hover:shadow-lg hover:shadow-indigo-500/10'
+                      : 'bg-white border-slate-200 shadow-sm hover:border-indigo-300 hover:shadow-md'
                   }`}
                 >
                   <div className="flex items-start gap-3.5">

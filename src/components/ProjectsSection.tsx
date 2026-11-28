@@ -24,7 +24,13 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ darkMode, onSe
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto space-y-3 mb-12"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
             <FolderGit2 className="w-3.5 h-3.5" />
             <span>Featured Engineering Work</span>
@@ -35,7 +41,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ darkMode, onSe
           <p className={`text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
             Selection of software systems, distributed telemetry visualizers, and AI tools I've engineered.
           </p>
-        </div>
+        </motion.div>
 
         {/* Filter Category Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-12">
@@ -46,29 +52,37 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ darkMode, onSe
                 soundEffects.playClick();
                 setActiveCategory(cat);
               }}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-all ${
+              className={`relative px-4 py-2 rounded-xl text-xs font-semibold font-mono transition-colors cursor-pointer ${
                 activeCategory === cat
-                  ? 'bg-indigo-600 text-white shadow-md'
+                  ? 'text-white'
                   : darkMode
                   ? 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
                   : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 shadow-sm'
               }`}
             >
-              {cat}
+              {activeCategory === cat && (
+                <motion.span
+                  layoutId="activeProjectFilter"
+                  transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                  className="absolute inset-0 rounded-xl bg-indigo-600 shadow-md -z-0"
+                />
+              )}
+              <span className="relative z-10">{cat}</span>
             </button>
           ))}
         </div>
 
         {/* Projects Grid: Two Columns */}
         <div className="grid grid-cols-2 gap-3.5 sm:gap-6 lg:gap-8">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project, idx) => (
             <motion.div
               key={project.id}
               layout
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -6 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.45, delay: (idx % 2) * 0.1 }}
+              whileHover={{ y: -6, scale: 1.01 }}
               className={`group rounded-2xl sm:rounded-3xl border overflow-hidden transition-all duration-300 flex flex-col justify-between ${
                 darkMode
                   ? 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:shadow-2xl hover:shadow-indigo-500/10'

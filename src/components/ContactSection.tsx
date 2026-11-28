@@ -91,7 +91,13 @@ Sent via Portfolio: ${typeof window !== 'undefined' ? window.location.origin : '
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto space-y-3 mb-16"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
             <Mail className="w-3.5 h-3.5" />
             <span>Get In Touch</span>
@@ -102,12 +108,18 @@ Sent via Portfolio: ${typeof window !== 'undefined' ? window.location.origin : '
           <p className={`text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
             Open for full-time Software Engineer positions, backend engineering roles, and innovative projects.
           </p>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left Info & Quick Copy Card */}
-          <div className="lg:col-span-5 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5 }}
+            className="lg:col-span-5 space-y-6"
+          >
             <div
               className={`p-6 sm:p-8 rounded-3xl border transition-all ${
                 darkMode
@@ -210,10 +222,16 @@ Sent via Portfolio: ${typeof window !== 'undefined' ? window.location.origin : '
               </div>
 
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Form */}
-          <div className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="lg:col-span-7"
+          >
             <div
               className={`p-6 sm:p-8 rounded-3xl border transition-all ${
                 darkMode
@@ -420,7 +438,7 @@ Sent via Portfolio: ${typeof window !== 'undefined' ? window.location.origin : '
               )}
 
             </div>
-          </div>
+          </motion.div>
 
         </div>
 

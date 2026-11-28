@@ -35,7 +35,13 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ darkMode }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto space-y-3 mb-12"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
             <Cpu className="w-3.5 h-3.5" />
             <span>Technical Capabilities</span>
@@ -46,7 +52,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ darkMode }) => {
           <p className={`text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
             Comprehensive toolset spanning languages, full-stack frameworks, databases, and computer science fundamentals.
           </p>
-        </div>
+        </motion.div>
 
         {/* Filter Controls & Search Bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
@@ -58,15 +64,22 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ darkMode }) => {
                 soundEffects.playClick();
                 setActiveCategory('All');
               }}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+              className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                 activeCategory === 'All'
-                  ? 'bg-indigo-600 text-white shadow-md border border-indigo-600 font-bold'
+                  ? 'text-white font-bold'
                   : darkMode
                   ? 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60'
                   : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-slate-900 border border-slate-200'
               }`}
             >
-              All Skills
+              {activeCategory === 'All' && (
+                <motion.span
+                  layoutId="activeSkillCategory"
+                  transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                  className="absolute inset-0 rounded-xl bg-indigo-600 shadow-md -z-0"
+                />
+              )}
+              <span className="relative z-10">All Skills</span>
             </button>
             {SKILL_CATEGORIES.map((cat) => (
               <button
@@ -75,15 +88,22 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ darkMode }) => {
                   soundEffects.playClick();
                   setActiveCategory(cat.name);
                 }}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                className={`relative px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   activeCategory === cat.name
-                    ? 'bg-indigo-600 text-white shadow-md border border-indigo-600 font-bold'
+                    ? 'text-white font-bold'
                     : darkMode
                     ? 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white border border-slate-700/60'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80 hover:text-slate-900 border border-slate-200'
                 }`}
               >
-                {cat.name}
+                {activeCategory === cat.name && (
+                  <motion.span
+                    layoutId="activeSkillCategory"
+                    transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-xl bg-indigo-600 shadow-md -z-0"
+                  />
+                )}
+                <span className="relative z-10">{cat.name}</span>
               </button>
             ))}
           </div>
@@ -108,11 +128,15 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ darkMode }) => {
 
         {/* Skills Categories Display */}
         <div className="space-y-8">
-          {filteredCategories.map((cat) => {
+          {filteredCategories.map((cat, catIdx) => {
             const CategoryIcon = categoryIcons[cat.iconName] || Code2;
             return (
-              <div
+              <motion.div
                 key={cat.name}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.45, delay: catIdx * 0.06 }}
                 className={`p-6 sm:p-7 rounded-2xl border transition-all ${
                   darkMode
                     ? 'bg-slate-900/60 border-slate-800/80 backdrop-blur-sm'
@@ -149,15 +173,18 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ darkMode }) => {
 
                 {/* Skills Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {cat.skills.map((skill) => (
+                  {cat.skills.map((skill, sIdx) => (
                     <motion.div
                       key={skill.name}
                       layout
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      className={`p-4 rounded-xl border transition-all ${
+                      initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.35, delay: sIdx * 0.04 }}
+                      whileHover={{ y: -4, scale: 1.015 }}
+                      className={`p-4 rounded-xl border transition-colors ${
                         darkMode
-                          ? 'bg-slate-950/60 border-slate-800/80 hover:border-slate-700 hover:shadow-md'
+                          ? 'bg-slate-950/60 border-slate-800/80 hover:border-indigo-500/40 hover:shadow-lg hover:shadow-indigo-500/10'
                           : 'bg-slate-50/90 hover:bg-white border-slate-200/90 hover:border-indigo-300 hover:shadow-md'
                       }`}
                     >
@@ -205,7 +232,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ darkMode }) => {
                     </motion.div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             );
           })}
 

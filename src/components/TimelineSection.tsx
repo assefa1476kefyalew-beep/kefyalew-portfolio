@@ -13,7 +13,13 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ darkMode }) =>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto space-y-3 mb-16"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Career & Academic Timeline</span>
@@ -24,7 +30,7 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ darkMode }) =>
           <p className={`text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
             My growth path across software engineering, enterprise telecommunications, and university academic distinction.
           </p>
-        </div>
+        </motion.div>
 
         {/* Timeline Stream */}
         <div className="relative max-w-4xl mx-auto">
@@ -40,18 +46,28 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ darkMode }) =>
                 <div key={exp.id} className="relative flex flex-col sm:flex-row items-center group">
                   
                   {/* Timeline Dot Icon */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 z-10 p-2.5 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-400 text-white shadow-lg ring-4 ring-white dark:ring-slate-950">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.1 }}
+                    className="absolute left-4 sm:left-1/2 -translate-x-1/2 z-10 p-2.5 rounded-full bg-gradient-to-tr from-indigo-600 to-cyan-400 text-white shadow-lg ring-4 ring-white dark:ring-slate-950"
+                  >
                     <Briefcase className="w-4 h-4" />
-                  </div>
+                  </motion.div>
 
                   {/* Card Content */}
                   <div className={`w-full sm:w-1/2 pl-12 sm:pl-0 ${isEven ? 'sm:pr-12 sm:text-right' : 'sm:pl-12 sm:ml-auto'}`}>
                     <motion.div
-                      whileHover={{ y: -3 }}
-                      className={`p-6 rounded-2xl border transition-all ${
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.5, delay: idx * 0.08 }}
+                      whileHover={{ y: -4 }}
+                      className={`p-6 rounded-2xl border transition-colors ${
                         darkMode
-                          ? 'bg-slate-900/80 border-slate-800 text-white shadow-lg'
-                          : 'bg-white border-slate-200 text-slate-800 shadow-sm'
+                          ? 'bg-slate-900/80 border-slate-800 text-white shadow-lg hover:border-indigo-500/40'
+                          : 'bg-white border-slate-200 text-slate-800 shadow-sm hover:border-indigo-300'
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-2 mb-2 sm:justify-start">
@@ -102,17 +118,27 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({ darkMode }) =>
               const isEven = (EXPERIENCE.length + eduIdx) % 2 === 0;
               return (
                 <div key={edu.id} className="relative flex flex-col sm:flex-row items-center group">
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 z-10 p-2.5 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-lg ring-4 ring-white dark:ring-slate-950">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 20, delay: 0.1 }}
+                    className="absolute left-4 sm:left-1/2 -translate-x-1/2 z-10 p-2.5 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white shadow-lg ring-4 ring-white dark:ring-slate-950"
+                  >
                     <GraduationCap className="w-4 h-4" />
-                  </div>
+                  </motion.div>
 
                   <div className={`w-full sm:w-1/2 pl-12 sm:pl-0 ${isEven ? 'sm:pr-12 sm:text-right' : 'sm:pl-12 sm:ml-auto'}`}>
                     <motion.div
-                      whileHover={{ y: -3 }}
-                      className={`p-6 rounded-2xl border transition-all ${
+                      initial={{ opacity: 0, y: 24 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.2 }}
+                      transition={{ duration: 0.5 }}
+                      whileHover={{ y: -4 }}
+                      className={`p-6 rounded-2xl border transition-colors ${
                         darkMode
-                          ? 'bg-slate-900/80 border-slate-800 text-white shadow-lg'
-                          : 'bg-white border-slate-200 text-slate-800 shadow-sm'
+                          ? 'bg-slate-900/80 border-slate-800 text-white shadow-lg hover:border-emerald-500/40'
+                          : 'bg-white border-slate-200 text-slate-800 shadow-sm hover:border-emerald-300'
                       }`}
                     >
                       <div className="flex flex-wrap items-center gap-2 mb-2 sm:justify-start">

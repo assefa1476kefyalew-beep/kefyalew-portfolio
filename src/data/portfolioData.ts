@@ -62,7 +62,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Python", level: 80, experience: "1+ yrs", featured: true },
       { name: "Java", level: 78, experience: "1+ yrs", featured: true },
       { name: "C++ & C#", level: 75, experience: "1+ yrs", featured: true },
-      { name: "PHP", level: 72, experience: "1+ yrs" }
+      { name: "PHP", level: 72, experience: "1+ yrs" },
+      { name: "R", level: 74, experience: "1+ yrs" }
     ]
   },
   {
@@ -237,7 +238,7 @@ export const EDUCATION: EducationItem[] = [
     period: "10/2020 – 07/2024",
     gpa: "3.78",
     coursework: [
-      "Programming (C++, Java, Python, C#)",
+      "Programming (C++, Java, Python, C#, R)",
       "Data Structures & Algorithms",
       "Database Systems (MySQL, Oracle)",
       "Computer Networks & Protocols",

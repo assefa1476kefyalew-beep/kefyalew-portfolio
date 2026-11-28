@@ -171,7 +171,13 @@ export const AlgorithmVisualizer: React.FC<AlgorithmVisualizerProps> = ({ darkMo
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5 }}
+          className="text-center max-w-3xl mx-auto space-y-3 mb-12"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
             <Cpu className="w-3.5 h-3.5" />
             <span>Interactive Computer Science Lab</span>
@@ -182,10 +188,14 @@ export const AlgorithmVisualizer: React.FC<AlgorithmVisualizerProps> = ({ darkMo
           <p className={`text-base ${darkMode ? 'text-slate-400' : 'text-slate-600'}`}>
             Explore dynamic array operations, step execution, and Big-O complexity in real time.
           </p>
-        </div>
+        </motion.div>
 
         {/* Visualizer Container */}
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55 }}
           className={`p-6 sm:p-8 rounded-3xl border transition-all ${
             darkMode
               ? 'bg-slate-900/90 border-slate-800 text-white shadow-2xl shadow-black/40'
@@ -346,7 +356,7 @@ export const AlgorithmVisualizer: React.FC<AlgorithmVisualizerProps> = ({ darkMo
             </div>
           </div>
 
-        </div>
+        </motion.div>
 
       </div>
     </section>
